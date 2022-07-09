@@ -4,8 +4,8 @@ LEXER TUNE UP
 
 ### 855am 7/9/2022 Saturday
 Digit handler blueprint. *Finalized on 148pm*
-![Blueprint page one]()
-![Blueprint page two]()
+![Blueprint page one](20220709_130823.jpg)
+![Blueprint page two](20220709_130757.jpg)
 
 It's clear that I fucked up on a fundamental level. I didn't plan my algorithms out.
 Tried to build a house without a blueprint
