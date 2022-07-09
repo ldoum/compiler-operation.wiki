@@ -1,7 +1,16 @@
 LEXER TUNE UP
 ![Engine repair](https://d3eh3svpl1busq.cloudfront.net/nFqnnSjstLGZbGieTTSihPqToTvQLsIs/assets/static/optimized/rev-1f2f47b/wp-content/uploads/2021/08/engine-service-01.jpg)
 
-### 922am 7/9/2022 Saturday
+
+### 855am 7/9/2022 Saturday
+Digit handler blueprint. *Finalized on 148pm*
+![Blueprint page one]()
+![Blueprint page two]()
+
+It's clear that I fucked up on a fundamental level. I didn't plan my algorithms out.
+Tried to build a house without a blueprint
+
+### 922am 
 
 Analysis of `match()` method:
 
