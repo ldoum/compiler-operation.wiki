@@ -4,8 +4,8 @@ LEXER TUNE UP
 
 ### 855am 7/9/2022 Saturday
 Digit handler blueprint. *Finalized on 148pm*
-![Blueprint page one](digit_tokens_p1.jpg)
-![Blueprint page two](digit_tokens_p2.jpg)
+![digit_tokens_p1](https://user-images.githubusercontent.com/107377652/178118770-e6536af7-964b-4741-9b77-afd9ed6f141f.jpg)
+![digit_tokens_p2](https://user-images.githubusercontent.com/107377652/178118785-0298234e-7248-4211-a7de-3d792c5a675d.jpg)
 
 It's clear that I fucked up on a fundamental level. I didn't plan my algorithms out.
 Tried to build a house without a blueprint
