@@ -1,7 +1,5 @@
 ### 114pm 7/7/2022
-LEXER TUNE UP 
-
-![Engine repair](https://d3eh3svpl1busq.cloudfront.net/nFqnnSjstLGZbGieTTSihPqToTvQLsIs/assets/static/optimized/rev-1f2f47b/wp-content/uploads/2021/08/engine-service-01.jpg)
+LEXER UPGRADE
 
 Going to add some more functionality to:
 * Accept numbers with decimal points
