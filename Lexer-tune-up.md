@@ -37,3 +37,269 @@ Tested my newly built digit handler, nothing is showing up.
 ### 1114am
 
 Still nothing.
+
+
+### 1121am
+
+Dot token generator works, the digit handler isn't.
+
+Whitespace handler:
+
+```
+//Before:
+  if (el.match(/[ ]/)) {
+			spaces++;
+	} 
+
+  console.log(`White spaces ignored: ${spaces}`);
+
+//Now: 
+if (el.match(/[ ]/)) {
+			console.log(`Ignoring whitespace on index ${readhead}`);
+		
+}
+
+console.log(`White spaces ignored: ${expr.match(/[ ]/g).length}`);
+
+
+```
+
+### 1146am
+
+```
+      //runs forever because the last digit char is true
+      while (el.match(/[0-9]/)) {
+				number += el;
+
+        //problem code
+				if (readhead < expr.length - 1) {
+					el = expr[++readhead];
+				}
+				
+				if (el.match(/\./)) {
+					number += el;
+          //problem code
+					if (readhead < expr.length - 1) {
+						el = expr[++readhead];
+					}
+				}
+
+        //infinite loop indicator
+        console.log("Ring ring")
+			}
+
+```
+
+The while loop condition is stuck on the final digit. Can't break out
+
+```
+        
+				if (readhead < expr.length - 1) {
+					break
+				}
+        el = expr[++readhead];
+
+```
+Nope.
+
+### 1204pm
+The digit handler works. Same solution I had before.
+
+```
+        if (readhead == expr.length - 1) {
+					break
+				}
+        el = expr[++readhead];
+```
+
+These conditions can also work:
+Number `5``8`
+//0  1
+//1  1  Match. stop loop
+`( read < expr.length - 1 )`
+`( read + 1 < expr.length )`
+
+### 119pm
+`( read != expr.length - 1 )` doesn't work. Both numbers are the same, condition is false and while loop throws you out of array bounds.
+
+
+
+### 128pm
+
+ Whitespace handler now:
+```
+console.log(`White spaces ignored: ${(expr.match(/[ ]/g)) ? expr.match(/[ ]/g).length : 0 }`);
+```
+
+And it actually works.
+
+Looks better than this:
+
+```
+    var result = 0
+    if(expr.match(/[ ]/g)){
+        result = expr.match(/[ ]/g).length
+    } else {
+        result = 0
+    }
+    console.log(`White spaces ignored: ${expr.match(/[ ]/g).length}`);
+```
+
+This line:
+`console.log(`White spaces ignored: ${expr.match(/[ ]/g).length}`);`
+
+Throws a type error if no whitespace is found.
+
+### 242pm
+Testing my digit handler *i.e. number literal token generator*
+`var input = '50.097';`
+
+```
+[
+  { type: 'integer', value: '50.' },
+  { type: 'dot', value: '.' },
+  { type: 'integer', value: '097' }
+]
+//should make a token that carries a value of 50.097
+```
+
+For some reason, the `.` is triggering the dot token generator. Maybe because of the switch case statement below the if statements
+
+```
+    switch (el) {
+			case '.':
+				tokens.push({ type: 'dot', value: el });
+				break;
+		}
+
+```
+Or maybe:
+```
+        //decimal point finder
+        if (el.match(/\./)) {
+					number += el;
+          //forgot to update this condition
+					if (readhead < expr.length - 1) {
+						break;
+					}
+					el = expr[++readhead];
+				}
+```
+
+### 258pm Error Analysis
+Yes. The condition inside the decimal point finder `(readhead < expr.length - 1)` is causing my while loop to break too early. The decimal point is added to the lexeme, 
+but the lexer's readhead (outermost for loop) is still focused on the expression string index (or substring) assigned to the decimal point character. The dot is found by
+the dot token generator so the dot token is generated. Then it moves on to the rest of the digits.
+
+**Detailed Error Analysis**
+
+```
+var input = '5.7';  //input literal is small for easy error checking
+//0 1 2   Length 3
+//5 . 7
+
+In Lexer:
+
+    
+	for (let readhead = 0; readhead < expr.length; readhead++) {
+    //Loop 1 (for) index 0
+    //Loop 2 (for) index 1
+    //Loop 3 (for) index 2
+		var el = expr[readhead];
+
+    //Loop 1 (for) 
+		//index 0         True b/c index 0 is a digit
+    //Loop 3 (for) 
+    //index 2         True since index 2 is a digit
+		if (el.match(/[0-9]/)) {
+
+			var number = '';
+
+      //Loop 1 (for -> while) index 0
+      //Loop 3 (for -> while) index 2
+			while (el.match(/[0-9]/)) {
+        //Loop 1 (while)   Add index 0 element  "5"
+        //Loop 3 (while)   Add index 2 element  "7"
+				number += el;
+
+        //Length 3 - 1 --> 2
+        //Loop 1 (while)
+        //index 0    ==  2       False. Go to index 1
+        //Loop 3 (while)
+        //index 2    ==  2       True. Break out of this loop.
+				if (readhead == expr.length - 1) {
+					break;
+				} 
+        //Loop 1 (while)    index 1
+				el = expr[++readhead];
+			
+        //Loop 1 (while)
+        //index 1      True b/c index 1 is . character
+				if (el.match(/\./)) {
+          //Loop 1 (while) Add index 1 element  "5."
+					number += el;
+          //Loop 1 (while) 
+          //index 1    <    2     True. While loop broken early.
+					if (readhead < expr.length - 1) {
+						break;
+					}
+          //Ignored. readhead still on index 1   
+					el = expr[++readhead];
+				}
+	
+			}
+
+      //Loop 1 push token (while -> for)   value  "5."
+      //Loop 3 push token (while -> for)   value  "7"
+			tokens.push({ type: 'integer', value: number });
+			
+		} else {
+			console.log(`Invalid character: ${el}`);
+		}
+    //Loop 2  
+		switch (el) {
+      //index 1    True since a match is found for the dot character
+			case '.':
+        //Loop 2 (for) push this token value "."
+				tokens.push({ type: 'dot', value: el });
+				break;
+		}
+        
+	}
+Finish looping
+Store the lexical tokens in order. 
+Result: 
+// integer token value "5."   
+// dot token value "."
+// integer token value "7"
+
+```
+
+**Flawed number lexeme algorithm procedures**
+
+  * 1. Input 5.7 as a string
+  * 2. Loop 1 (for) index 0
+  * 3. Loop 1  (for)  index 0   True b/c index 0 is a digit
+  * 4. Loop 1 (for -> while) index 0
+  * 5. Loop 1 (while)   Add index 0 element  "5"
+  * 6. Loop 1 (while)   index 0    ==  2       False. Go to index 1
+  * 7. Loop 1 (while)    index 1
+  * 8. Loop 1 (while)  index 1      True b/c index 1 is . character
+  * 9. Loop 1 (while) Add index 1 element  "5."
+  * 10. Loop 1 (while) index 1    <    2     True. While loop broken early.
+  * 11. Break out of the loop. readhead still on index 1  
+  * 12. Loop 1 push token (while -> for)   value  "5."
+  * 13. Loop 2 (for) index 1
+  * 14. Loop 2 (for) index 1 True since a match is found for the dot character
+  * 15. Loop 2 (for) push this token value "."
+  * 16. Loop 3 (for) index 2
+  * 17. Loop 3  (for)  index 2         True since index 2 is a digit
+  * 18. Loop 3 (for -> while) index 2
+  * 19. Loop 3 (while)   Add index 2 element  "7"
+  * 20. Loop 3 (while) index 2    ==  2       True. Break out of this loop.
+  * 21. Break out of the loop 
+  * 22. Loop 3 push token (while -> for)   value  "7"
+  * 23. Finish looping
+  * 24. Store the lexical tokens in order. 
+
+  
