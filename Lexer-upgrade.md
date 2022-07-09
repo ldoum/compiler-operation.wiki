@@ -575,10 +575,4 @@ Parsers are smart but hard
 
 Back to square 1.
 
-### 855am
-Digit handler blueprint.
-//picture of digit handler algorithm here
-![Insert image here]()
 
-It's clear that I fucked up on a fundamental level. I didn't plan my algorithms out.
-Tried to build a house without a blueprint
