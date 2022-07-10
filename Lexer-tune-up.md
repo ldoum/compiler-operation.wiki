@@ -302,4 +302,36 @@ Result:
   * 23. Finish looping
   * 24. Store the lexical tokens in order. 
 
-  
+  ### 536pm
+
+```
+
+        //I believe that condition might cause number lexeme to have more than 1 decimal points.
+        if (el.match(/\./)) {
+					number += el;
+
+					if (readhead == expr.length - 1) {
+						break;
+					}
+
+					el = expr[++readhead];
+				}
+        //Just in case, save that lexeme analyzer code 
+```
+
+### 6 mins later
+Called it.
+
+### 1103pm
+Making the commit to `lexer.js` now.
+
+Also, I can just export pieces of code and import them to dramatically cut down lines
+
+### 1147pm
+**Priority Level**
+1. Number literal algorithm
+2. Identifier algorithm
+3. Operator algorithm
+4. Testing string literal algorithm
+5. Changing Regex for Identifier characters
+6. Putting arrays into separate modules
