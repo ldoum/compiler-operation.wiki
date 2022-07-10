@@ -329,7 +329,7 @@ Also, I can just export pieces of code and import them to dramatically cut down 
 
 ### 1147pm
 **Priority Level**
-1. Number literal algorithm
+~~1. Number literal algorithm~~
 2. Identifier algorithm
 3. Operator algorithm
 4. Testing string literal algorithm
