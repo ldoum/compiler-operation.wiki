@@ -335,3 +335,107 @@ Also, I can just export pieces of code and import them to dramatically cut down 
 4. Testing string literal algorithm
 5. Changing Regex for Identifier characters
 6. Putting arrays into separate modules
+
+### 7/10/2022
+
+
+**Priority Level**
+~~1. Number literal algorithm~~
+~~2. Identifier algorithm~~
+3. Operator algorithm
+4. Testing string literal algorithm
+~~5. Changing Regex for Identifier characters~~
+~~6. Putting arrays into separate modules~~
+
+////////////
+
+### 114am
+Number literal algorithm is now operational.
+
+### 506am
+Identifier algorithm is operational
+Exporting the reserved keywords array
+
+### 605am
+Exporting:
+`module.exports = { reserved }`
+or just `export` before the variable declarator 
+Importing:
+`const reserved = require('./Arrays.js');`
+
+### 636am
+Thinking of an experiment.
+
+Make an object that can hold some arrays and functions. Arrays store keywords for specific categories,
+Functions iterate through the arrays to find a match. If match is found, return a token object to variable.
+
+### 1050am
+Screw this experiment. Its too complex and error prone.
+Stick to match functions
+
+```
+
+var idlibrary = {
+	id: '',
+	reserved: [ 'this', 'class', 'return', 'null', 'function' ],
+	jumpers: [ 'break', 'continue' ],
+	loopers: [ 'for', 'while', 'do', 'in', 'of' ],
+	conditions: [ 'switch', 'case', 'if', 'else', 'default' ],
+	boolean: [ 'true', 'false' ],
+	declare: [ 'var', 'string', 'bool', 'double', 'float', 'int', 'let', 'const', 'void' ],
+
+	/////////////PROBLEM CODE BLOCK HERE
+	scroll: function() {
+		/*for (let index = 0; index < reserved.length; index++) {
+			if ((this.id == reserved[index])) {
+				
+			}
+		}*/
+		return { type: Object.keys(idlibrary).find(key => idlibrary[key] == this.id), value: this.id };
+
+	},
+    ////////////////////////////////////////
+	write: function(input) {
+		this.id = input;
+	}
+};
+
+idlibrary.write("break");
+
+console.log(idlibrary.scroll());
+
+```
+
+### 1206pm
+If else chain inside id_library function. return token object to be pushed into array
+
+//separate module.
+function id_library(id) {
+	if (id.match(/exact sequence of characters/)) {
+		return token object type1
+	} else if (id.match(/exact sequence of characters/)) {
+		return token object type2
+	} 
+    ...
+    } else {
+		return token object type regular
+	}
+}
+
+### 1245pm
+`TypeError: id_library is not a function`
+
+Solution:
+`const {id_library} = require('./bookshelf.js');`
+I forgot to destructure function id_library
+
+### 208pm
+The modules work as they should. My code is now manageable!
+
+Now to check each regex for the module function op_library.
+
+Got a type error inside that module function. `if (operator.match(/(^||$)| (^&&$)| (^!$)/))`
+`Cannot read properties of undefined (reading 'match')`
+
+My regexps need to be fixed.
+
