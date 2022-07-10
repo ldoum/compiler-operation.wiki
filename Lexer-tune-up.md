@@ -342,7 +342,7 @@ Also, I can just export pieces of code and import them to dramatically cut down 
 **Priority Level**
 ~~1. Number literal algorithm~~
 ~~2. Identifier algorithm~~
-3. Operator algorithm
+~~3. Operator algorithm~~
 4. Testing string literal algorithm
 ~~5. Changing Regex for Identifier characters~~
 ~~6. Putting arrays into separate modules~~
@@ -438,4 +438,75 @@ Got a type error inside that module function. `if (operator.match(/(^||$)| (^&&$
 `Cannot read properties of undefined (reading 'match')`
 
 My regexps need to be fixed.
+
+### 220pm Fixing my regexps
+
+[Check your regexp](https://regex101.com/)
+
+`(^||$)| (^&&$)| (^!$)`   Should accept logical operators &&,||, !
+
+Then op_library() should return a logical type token.
+
+Got a match: null
+
+Fixed the first alternative section. `^[|]{2}$`  accepts OR operator symbol.
+
+### 7 mins later
+Logical op regex fixed. `[|]{2}|[&]{2}|!`
+
+### another 5 mins later
+Now fixing my arithmetic op regex. Why did I write mine like this: `/(^[+]$) |(^[-]$) | (^[*]$) |(^[\/]$) |(^[%]$) |(^[+][+]$) | (^[-][-]$)|(^[*][*]$)/` ?????
+
+### 240pm
+Arithmetic op regex fixed. `[-]{1,2}|[+]{1,2}|[*]{1,2}|[\/%]`
+
+
+The punctuation regex is a messy one: ` ^:$ | ^&$ | ^\.$ | ^;$ | ^[[]$ | ^[]]$ | ^[(]$ | ^[)]$ |^[{]$ |^[}]$| ^[,]$| ^\.{3}$`
+
+### 346pm
+
+Unexpected: 
+var input = '////'
+[ { type: 'math', value: '////' } ]
+
+The op_library function should not be accepting that lexeme.
+
+### 3 minutes later
+
+Found the problem.
+```
+        else if (
+		operator.match(/[-]{1,2}|[+]{1,2}|[*]{1,2}|[\/%]/)
+		) { 
+```
+That else-if statement is not set up properly. Fix it.
+
+### 355pm
+The operator algorithm is working fabulously. But the error messages are not popping up when an invalid op lexeme is
+inserted. **I want my lexer to warn me if there is an invalid operator there.**
+
+Make the crucial compiler parts the modules. Put the isolated conditionals into the Lexer body
+
+### 427pm
+Status:
+
+Algorithms for numbers, letters, and operator handlers are fixed and fully operational.
+To do:
+~~Fix the nasty punctuation regexp in operator handler.~~
+String literal handler will be assembled after the op regex conditionals are tidy
+
+Features to add:
+Scientific notation
+Comment ignoring
+
+### 506pm
+
+punctuation regex fixed: `[\[\]\(\)\{\}]|\.{3}|\.|[,;&:]`
+
+### 531pm
+
+All regexps are fixed.
+
+Also: `^(this|class|return|null|function|pass)$` is neater than `^this$| ^class$| ^return$ |^null$ |^function$| ^pass$`.
+Both work the same.
 
