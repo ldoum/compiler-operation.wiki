@@ -638,6 +638,146 @@ Now to work on:
 * String literal handler
 * Multi comment ignorer
 				
+### 1129am
 
+`^([-+*\/%*]=|\*{2}=)$` needs to be fixed for the assignment operators match in the operator handler
+It won't accept a `=`.
+
+Fixed.
+`^([-+*\/%*]=|\*{2}=|=)$`  *Added 3rd alternative*
+
+### 1253pm Unrelated
+[ELements of Semantic Analysis](https://www.tutorialspoint.com/natural_language_processing/natural_language_processing_semantic_analysis.htm#:~:text=The%20most%20important%20task%20of,person%20whose%20name%20is%20Ram.)
+
+natural_language_processing - Very fascinating subject. I want to learn more. Should've studied that many months before
+
+### 135pm Lexical analyzer major flaw
+
+The lexer ignores whitespaces, but at the same time needs whitespaces to generate tokens properly.
+Example: `if (true) { }` should be converted to this
+
+```
+[
+  { type: 'conditonal', value: 'if' },
+  { type: 'punctuation', value: '(' },
+  { type: 'id', value: 'away' },
+  { type: 'punctuation', value: ')' },
+  { type: 'punctuation', value: '{' },
+  { type: 'punctuation', value: '}' }
+]
+```
+
+Put in `if[white space 1](true)[white space 2]{[white space 3]}` and it will work properly.
+
+Put in `if[white space 1](true){[white space 2]}` and you get:
+```
+[
+  { type: 'conditonal', value: 'if' },
+  { type: 'punctuation', value: '(' },
+  { type: 'id', value: 'rue' },        //value should be 'true'.
+  //{the closed parentheses character is not made into a token}
+  { type: 'punctuation', value: '{' },
+  { type: 'punctuation', value: '}' }
+]
+
+```
+
+Put in `if(true){[white space 1]}` and get:
+
+```
+[
+  { type: 'conditonal', value: 'if' },
+  //{   untokenized '('     }
+  { type: 'boolean', value: 'true' },
+  //{   untokenized ')'     }
+  { type: 'punctuation', value: '{' },
+  { type: 'punctuation', value: '}' }
+]
+```
+My operator handler implementation is deffo the reason why the tokens are coming out in the proper sequence.
+
+### 254pm
+Regex: `/[-&|!+*\/=<>%:\]\[\(\)\{\}\.,;?]/` *22 characters total*
+
+`- & | ! + * / = < > % ?`: Operator characters *[12]*
+Several operator characters can be combined
+
+`. , ; : [ ] { } ( )` : Punctuation  *[10]*
+
+
+Plan:
+Split operator handler block in two.
+
+Also, have the lexer stop if it finds an invalid lexeme/sequence. Then tell you that the lexeme is invalid and won't return all of the tokens until
+all character sequences are valid (if error is thrown and string is not fully read).
+
+`[ ( { ` : Must be in pairs. Otherwise, lexer will stop reading.
+
+### 320pm Thoughts
+Am I over engineering my lexer? Maybe. But the parser will have an easier time parsing the tokens into a parse tree since that's all it should do.
+
+### 339pm
+Rebuilding my string literal algorithm.
+
+### 436pm
+Got stuck on the rebuilding
+
+### 445pm
+Playing OPERATION with my string literal handler.
+
+[Quote Rules](https://flexiple.com/double-vs-single-quotes-javascript/#section2)
+
+### 10 minutes later
+
+Looking through jaimebuilds string literal handler:
+```
+// We'll also add support for strings in our language which will be any
+    // text surrounded by double quotes (").
+    //
+    //   (concat "foo" "bar")
+    //            ^^^   ^^^ string tokens
+    //
+    // We'll start by checking for the opening quote:
+    if (char === '"') {
+      // Keep a `value` variable for building up our string token.
+      let value = '';
+
+      // We'll skip the opening double quote in our token.
+      char = input[++current];
+
+      // Then we'll iterate through each character until we reach another
+      // double quote.
+      while (char !== '"') {
+        value += char;
+        char = input[++current];
+      }
+
+      // Skip the closing double quote.
+      char = input[++current];
+
+      // And add our `string` token to the `tokens` array.
+      tokens.push({ type: 'string', value });
+
+      continue;
+    }
+
+
+
+```
+
+### 521pm Second thought
+
+`254pm: [ ( {  : Must be in pairs. Otherwise, lexer will stop reading.`
+Don't make the lexer do that task of checking for correct and complete syntax. Thats the parser's job.
+
+### 4 minutes later
+
+Double quote handler is now operational. 
+
+String literal handler is now in two parts. One for double, another for single
+
+### 734pm
+
+Is it possible to merge two quote handlers into one? I'll get back to that later.
 
 
