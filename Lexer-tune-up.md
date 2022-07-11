@@ -510,3 +510,134 @@ All regexps are fixed.
 Also: `^(this|class|return|null|function|pass)$` is neater than `^this$| ^class$| ^return$ |^null$ |^function$| ^pass$`.
 Both work the same.
 
+### 627pm
+
+String handler operation
+
+### 708pm
+String handler operation halted. Some of my regexes in my operator handler is not matching with the lexeme properly.
+I'll need to test them all again.
+            
+**Logical operation**
+Old: `/[|]{2}|[&]{2}|!/`
+New: `^([|]{2}|[&]{2}|!)$`
+
+After putting in a correct sequence, there is a match. But the match is still prominent after typing more of the same characters than needed
+
+`[-]{1,2}|[+]{1,2}|[*]{1,2}|[\/%]`
+1 or 2 hyphens only.
+In: `--` *Decrement*    Valid
+In: `-------`           Also valid because the first two hyphens are present
+
+That shouldn't happen. Anchor the regex.
+`^([-]{1,2}|[+]{1,2}|[*]{1,2})$|[\/%]` Precise now.
+
+### 29 minutes later
+The regex has been anchored. The lexer should be close to working properly at 100%
+
+### 806pm
+Template literals are great for finding newlines and possibly horizontal tabulators
+
+### 920pm Unrelated
+Playing with my vue app to see if the textarea element can turn my "high level" language (python) to string input for lexical analysis
+Textarea w v-model trims the excess whitespace.
+
+### 952pm
+Adding feature of scientific notation
+base number with decimal point.
+
+[+-]X.XX * 10 [+-]max number 20
+
+Positive and negative numbers:
+`/^([-+]\d+|[0-9]+)$/`
+
+Positive and negative decimals:
+`/^([-+]\d+\.[0-9]*|[0-9]+\.\d*)$/`
+
+### 1041pm
+**Positive and negative scientific notation numbers:**
+`/^(([-+]\d{1,2}|\d{1,2})\.[0-9]+[Ee]([-+]\d{1,2}|\d{1,2}))$/`
+
+After lots of trial and error and experimenting with different methods to find a solution, I came up with that. There should be a way to shorten this expression.
+
+[Regex simplification](https://www.dcode.fr/regular-expression-simplificator)
+
+Simplified version: `^(([-]\d{1,2}|\d{1,2})\.[0-9]+[Ee]([-]\d{1,2}|\d{1,2}))$`
+Improvised version (plus signs included): `^(([-+]\d{1,2}|\d{1,2})\.[0-9]+[Ee]([-+]\d{1,2}|\d{1,2}))$`
+
+*Use the last expression*
+*Derived from the 2nd expression*
+
+Now all thats left to do is work on the string handler, and give the lexer the ability to ignore comments.
+
+### 1150pm 
+Analyzing comment ignorer now.
+
+
+### 7/11/22  12am
+
+Building single line comment ignorer now.
+
+### 11 minutes later.
+Testing.
+Not working right
+
+### 1219AM
+The comment ignorer works!!!
+
+### 5 mins later
+almost perfect.
+
+`this is //not w\nhat i signed up for`;
+```
+[
+  { type: 'reserved', value: 'this' },
+  { type: 'regular', value: 'is' },
+  { type: 'regular', value: 'at' },   Should be 'hat'
+  { type: 'regular', value: 'i' },
+  { type: 'regular', value: 'signed' },
+  { type: 'regular', value: 'up' },
+  { type: 'looper', value: 'for' }
+]
+```
+
+```
+            while (el.match(ops)) {
+				op += el;
+
+				// single comment handler
+                //if comment is found (// or #)
+				if (op.match(/^([\/]{2})$/) || el.match(/^#$/)) {
+					el = expr[++readhead];
+
+					while (el.match(/[^\n]/)) {
+						if (readhead == expr.length - 1) {
+							break;
+						}
+						el = expr[++readhead];
+					}
+				}
+				
+                //UPGRADE THIS LINE HERE
+				if (readhead == expr.length - 1) {
+					break;
+				}
+				el = expr[++readhead];
+			}
+
+```
+
+`if (readhead == expr.length - 1 || el.match(/\n/)) break;` *Let's see if it works. (It will)*
+
+It works. 
+
+
+### 106AM
+
+Now to work on:
+* String literal handler
+* Multi comment ignorer
+				
+
+
+
