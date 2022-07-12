@@ -1,4 +1,4 @@
-LEXER TUNE UP
+
 ![Engine repair](https://d3eh3svpl1busq.cloudfront.net/nFqnnSjstLGZbGieTTSihPqToTvQLsIs/assets/static/optimized/rev-1f2f47b/wp-content/uploads/2021/08/engine-service-01.jpg)
 
 
@@ -780,4 +780,171 @@ String literal handler is now in two parts. One for double, another for single
 
 Is it possible to merge two quote handlers into one? I'll get back to that later.
 
+### 801pm
 
+Now testing multi comment ignorer
+In: `/*Hail to*/the chief`
+
+Out:
+ `/*Hail to*/the chief ` Nope. I didn't put that block to the test file `lab.js`
+
+ `sublab.js`
+ 
+ ```
+                //Put in lab//
+				// MULTI LINE COMMENT IGNORER SOON TO BE OPERATIONAL
+				if (op.match(/^(\/\*|`{3})$/)) {
+					el = expr[++readhead];
+
+					//
+					let brake = '';
+					if (el.match(/[`\*\/]/)) {
+						brake += el;
+					}
+
+					while (!brake.match(/^(`{3}|\*\/)$/)) {
+						if (readhead == expr.length - 1) {
+							break;
+						}
+						el = expr[++readhead];
+					}
+				}
+
+```
+
+Will test them soon.
+
+### 814pm
+
+Splitting regex variable ops into two. Also revising that regex.
+
+`var ops = /[-&|!+*\/=<>%:\]\[\(\)\{\}\.,;?]/;`
+
+Now:
+
+opkeys: `/[-&|!\+\*\/=<>%?]/`
+
+symbols: `/[.,;:\[\]\{\}\(\)]/`
+
+
+Punctuation token generator split in fragments.
+
+### 858pm plan
+**Types**
+1.  specific  -  ( )
+2.  order  -  [ ]
+3.  group  -  { } :
+4.  endline  -  ;
+5.  next  -  ,
+6.  access  -  .
+
+### 9pm Trying the experiment again
+
+`7/10/2022 636am Thinking of an experiment. Make an object that can hold some arrays and functions.`
+
+Bringing back yesterday morning's experiment. Putting conditional statements into objects.
+But this time, no functions in the objects.
+
+Hypothesis:
+```
+var object = {
+    reserved:["class","return"],
+    logic:["and","or","not"]
+}
+
+"reserved", "logic", ...
+object["reserved"][x]
+
+```
+I don't know. Seems like a good idea
+
+
+### 10 minutes later
+Going to test the lexer. Hope nothing breaks
+Whitespace is still needed. Not a problem
+
+Nitpicks
+`"sound'`   Double quote String
+`"sound"`
+`'sound"`   Single quote String
+`'sound'`
+
+The quote imbalance shouldn't be accepted
+
+Upgrade to string handler(s):
+```
+            
+            if (stringDouble[stringDouble.length - 1] == '"') {  //" ' ". not ' " '
+				tokens.push({ type: 'double quote string', value: stringDouble });
+			} else {
+				console.log(`Double quote string ${stringSingle} improperly set. `);
+			}
+
+```
+
+Having the string handler put in quotes.
+
+### 934pm
+YES. The quote validator works! 
+Leave the handlers where they are for now.
+
+Weird: 
+"hero\"apocalypse"     
+```
+[
+  { type: 'double quote string', value: '"hero"' },
+  { type: 'name', value: 'apocalypse' }
+]
+```
+Not going to analyze that any further. 
+
+```
+    //in while loop of string handlers
+
+    //REMOVE THIS//
+	/*if (el.match(/[\\]/) && expr[readhead + 1].match(/^([nvrtbf]|")$/)) {
+		el = expr[readhead + 2];
+	}*/
+```
+
+### 947pm
+
+Testing multi line comment ignorer
+
+In:
+ `I AM /*NOT*/ A HERO`
+Out:
+ `[ { type: 'name', value: 'I' }, { type: 'name', value: 'AM' } ]`
+
+Should be:
+`[ { type: 'name', value: 'I' }, { type: 'name', value: 'AM' }, { type: 'name', value: 'A' }, { type: 'name', value: 'HERO' } ]`
+
+Single line comment ignorer works like a charm though.
+
+Fix: Multi line comment ignorer.
+
+### 1042pm Updates 
+*Written now on 7/12/2022 859am*
+
+*   Added conditional block that makes tokens from individual symbol characters
+    *  `.`  `,`  `;`  `:`  `[`  `]`  `{`  `}`  `(`  `)`
+*   Rewrote block that makes tokens from a sequence of operator characters
+    *   `-` `&` `|` `+` `*` `/` `=` `<` `>` `%` `?` `!`
+    * Also includes alternative characters for comments
+        *  `#` `<backtick * 3>` 
+    *   Updated the single line comment ignorer code
+    *   Included the multi line comment ignorer. Still needs fixing
+*   Changed token type names representing different categories of reserved keywords in id token generator block 
+    * Reasons:
+        1. to make the lexical info a bit more meaningful for Syntax and/or Semantic Analyses
+        2. because the names were better than the generic, bland ones like `reserved_keyword` or `identifier` or `operator`
+*   Updated the regex condition that makes assign type tokens so the `=` sign can be accepted
+    * New regex:  `/^([-+*\/%*]=|\*{2}=|=)$/`
+*   Added two blocks that each make string literal tokens. 
+    *   The bodies of the single quote and double quote handlers are nearly the same, so I'll merge them
+        *   Quote is added first, then other characters, and finally the closing quote
+            *   The string literal is inspected to see if the quotes match.
+    *   These handlers can be updated.
+
+`149am 7/12/2022 Tuesday - String handler algorithm draft`
+![String literal validation](https://mail.google.com/mail/u/0?ui=2&ik=1f12fa643a&attid=0.1&permmsgid=msg-a:r827541728869825185&th=181f2c7268ba2b42&view=att&disp=safe&realattid=181f2c6d035a10feae1)
