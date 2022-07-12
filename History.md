@@ -1,5 +1,5 @@
-#259am 6/15/2022 
-####Wednesday 
+# 259am 6/15/2022 
+#### Wednesday 
 
 Emmet like plugin start now.
 
@@ -7,13 +7,13 @@ Problem: Defining the options API can be time consuming. Some plugins can cut do
 
 Plan:
 
-Input: string of characters
-Output: Assembled string structure of the options API (for now)
+Input: A string of characters
+Output: The assembled string structure of the options API (for now)
 Steps:
-	1. Type a string input into function
-	2. Scan the string
-	3. for each cluster of characters, trigger a control flow statement and store the string into the final variable
-	4. print final variable
+	1.    Type a string input into function
+	2.    Scan the string
+	3.    for each cluster of characters, trigger a control flow statement and store the string into the final variable
+	4.    print final variable
 	
 Pseudocode: ?
 
@@ -23,7 +23,7 @@ Build a optimized version of Vue VSCode Snippets. Make it better.
 
 ```
 
-###314am
+### 314am
 Test the project out by constructing a JS function
 
 ```
@@ -56,12 +56,16 @@ It shows many details of the implementation of the parser.
 ```
 
 **Early attempts**
+
 First *6/15/2022 3am*
-![Trial 1](/Users/lancinedoumbia/Downloads/CodersArchive/Web/Big Vee/Emmetlikescreened/Trial1.png)
+![Trial1](https://user-images.githubusercontent.com/107377652/178549089-7677bf69-1216-4df6-a0d5-ef1a22498dcb.png)
+
 Second
-![Trial 2](/Users/lancinedoumbia/Downloads/CodersArchive/Web/Big Vee/Emmetlikescreened/Trial2.png)
+![Trial2](https://user-images.githubusercontent.com/107377652/178549200-ccc4909e-560d-459f-801b-7028b440d031.png)
+
 Third
-![Trial 3](/Users/lancinedoumbia/Downloads/CodersArchive/Web/Big Vee/Emmetlikescreened/Trial3.png)
+![Trial3](https://user-images.githubusercontent.com/107377652/178549282-92551ce1-8c99-4ec6-b2a9-d238af1aa0db.png)
+
 Fourth *6/21/2022 507pm*
-![Trial 4](/Users/lancinedoumbia/Downloads/CodersArchive/Web/Big Vee/Screengrabbed/Screen Shot 2022-06-21 at 5.07.41 PM.png)
+![Screen Shot 2022-06-21 at 5 07 41 PM](https://user-images.githubusercontent.com/107377652/178549395-3c96eb94-4a80-470d-aab0-7af273472bfd.png)
 
