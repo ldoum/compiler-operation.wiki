@@ -947,4 +947,4 @@ Fix: Multi line comment ignorer.
     *   These handlers can be updated.
 
 `149am 7/12/2022 Tuesday - String handler algorithm draft`
-![String literal validation](https://mail.google.com/mail/u/0?ui=2&ik=1f12fa643a&attid=0.1&permmsgid=msg-a:r827541728869825185&th=181f2c7268ba2b42&view=att&disp=safe&realattid=181f2c6d035a10feae1)
+![String literal validation](https://user-images.githubusercontent.com/107377652/178513069-7a50aff6-0d2d-4604-8dd0-5e2d43adeab2.jpg))
