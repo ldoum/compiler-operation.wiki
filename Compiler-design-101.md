@@ -51,9 +51,9 @@ Tokens ---> Syntax tree
 Source:  Medium.com - Vaidehi Joshi
 [A not so scary topic about compilers](https://medium.com/basecs/reading-code-right-with-some-help-from-the-lexer-63d0be3d21d)
 
-* Phase 0 Language A
-* Phase 1: Lexical Analysis
-* Phase 2: Syntax Analysis
+Phase 0 Language A\
+Phase 1: Lexical Analysis\
+Phase 2: Syntax Analysis\
 
 Lexer categories
 ![lexify categories](https://user-images.githubusercontent.com/107377652/178842105-8c1a53eb-6079-4a87-a0c9-f1c58c0ee684.png)
@@ -62,5 +62,5 @@ Lexer categories
 
 However, tabs and spaces and newlines are tokenized in a python compiler.
 
-Scanner - is dumb. only breaks up a text blob into word blocks. it doesn't know what the words mean
-\Lexer - is smart. it knows the rules of language A. the lexer follows them to tokenize a word. It knows what the word means
+Scanner - is dumb. only breaks up a text blob into word blocks. it doesn't know what the words mean\
+Lexer - is smart. it knows the rules of language A. the lexer follows them to tokenize a word. It knows what the word means
