@@ -948,3 +948,133 @@ Fix: Multi line comment ignorer.
 
 `149am 7/12/2022 Tuesday - String handler algorithm draft`
 ![String literal validation](https://user-images.githubusercontent.com/107377652/178513069-7a50aff6-0d2d-4604-8dd0-5e2d43adeab2.jpg))
+
+### 1154am
+
+```
+var opkeys = /[-&|!\+\*\/=<>%?]/;
+var ignoreme = /[`#]/;  //Comments only.
+```
+
+
+### 122pm
+Replace `el = expr[++readhead];` with `continue`?
+
+### 30 minutes later
+Nope.
+
+
+### 537pm Unrelated
+Learning about JS input.
+
+`const x = prompt();` *Didn't work*
+
+readLine?
+
+### 758PM
+
+* Got rid of the multi line comment ignorer. Single line comment ignorer is still a feature
+
+* Merged two quote handlers into one
+
+* Alternate comment keys `<grave>` and `#` are no longer used.
+
+* Conditional regex has been updated for the digit handler. The feature of having scientific notation and positive and negative values is now moot.
+
+### 811pm
+
+* Now including feature of stopping the for loop in the lexer if the improper character sequence is found
+
+```
+            //ROBUST UPDATE
+            //even amount of quotes in the string
+            if (string.match(/"/g).length % 2 == 0) {
+				tokens.push({ type: 'double quote', value: string });
+			} else if (string.match(/'/g).length % 2 == 0) {
+				tokens.push({ type: 'single quote', value: string });
+			} else {
+				console.log(`String ${string} improperly set. `);
+                break   //stop for loop that is reading the entire input string
+			}
+
+```
+
+### 922pm
+
+Don't use this condition: `(string.match(/"/g).length % 2 == 0)`
+Use `string[0] == '"' && string[string.length - 1] == '"'`
+
+### 1146pm
+
+Almost cracking the multi line comment ignorer problem.
+`HOME /* LANDER */ RUNNER`
+
+```
+[/*] Multi line comment start skipping. Ignore
+[*/] Multi line comment end skipping. Ignore
+[
+  { type: 'name', value: 'HOME' },
+  { type: 'name', value: 'LANDER' },
+  { type: 'name', value: 'RUNNER' }
+]
+```
+
+```
+            //SINGLE LINE COMMENT INDICATOR
+			} else if (op.match(/^([\/]{2})$/)) {
+				console.log(`[${op}] Single line comment found. Ignore`);
+			//MULTI LINE COMMENT INDICATOR
+			} else if (op.match(/^(\/\*)$/)) {
+				console.log(`[${op}] Multi line comment start skipping. Ignore`);
+			} else if (op.match(/^(\*\/)$/)) {
+				console.log(`[${op}] Multi line comment end skipping. Ignore`);
+			} 
+
+```
+
+### 1154pm
+Take the comment handling code **OUT** of the while loop on the operator handler section.
+
+
+### 1203am 7/13/2022
+FUCKING YESSS!!!!! I HAVE SOLVED THE MULTI LINE COMMENT IGNORER PROBLEM!
+
+### 1214 am
+
+The lexer is done now. Tune up complete. On to the parser!
+
+```
+            //Multi line comment ignorer algorithm
+            if (op.match(/^(\/\*)$/)) {
+				console.log(`[${op}] Multi line comment start skipping. Ignore`);
+
+				el = expr[++readhead];
+
+				//stopper variable
+				let stop = ""
+				while (el.match(/[^\n]/)) {
+					//If EOF reached, stop
+					if (readhead == expr.length - 1) {
+						break;
+					}
+
+					//accepts * or /. update later
+					if(el.match(/[\/\*]/)){
+						stop += el
+					}
+
+					//if stop is */ stop loop
+					if (stop.match(/\*\//)) {
+						break;
+					}
+
+					el = expr[++readhead];
+				}
+				console.log(`[${stop}] Multi line comment end`);
+            }
+```
+
+### 1220am
+LEXER TUNE UP COMPLETE.
+
+Estimated time: 3.5 days.
