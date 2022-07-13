@@ -58,3 +58,9 @@ Source:  Medium.com - Vaidehi Joshi
 Lexer categories
 ![lexify categories](https://user-images.githubusercontent.com/107377652/178842105-8c1a53eb-6079-4a87-a0c9-f1c58c0ee684.png)
 
+>An important thing to note about the tokenization process is that we’re neither tokenizing any whitespace (spaces, newlines, tabs, end of line, etc.), nor passing it on to the parser.
+
+However, tabs and spaces and newlines are tokenized in a python compiler.
+
+Scanner - is dumb. only breaks up a text blob into word blocks. it doesn't know what the words mean
+\Lexer - is smart. it knows the rules of language A. the lexer follows them to tokenize a word. It knows what the word means
