@@ -43,19 +43,8 @@ Returns an array of lexemes. Newlines, eofs and spaces are the dividers.
 
 Determine what type of word it is. Then turn that word into a token. Tokens are lexemes/lexical units but with more information.
 
-# Syntax Analysis
->the parse tree is built by looking at individual parts of the sentence and breaking down expressions into simpler parts.
-
-Tokens ---> Syntax tree
-
-Source:  Medium.com - Vaidehi Joshi
-[A not so scary topic about compilers](https://medium.com/basecs/reading-code-right-with-some-help-from-the-lexer-63d0be3d21d)
-
-Phase 0 Language A\
-Phase 1: Lexical Analysis\
-Phase 2: Syntax Analysis\
-
 Lexer categories
+
 ![lexify categories](https://user-images.githubusercontent.com/107377652/178842105-8c1a53eb-6079-4a87-a0c9-f1c58c0ee684.png)
 
 >An important thing to note about the tokenization process is that we’re neither tokenizing any whitespace (spaces, newlines, tabs, end of line, etc.), nor passing it on to the parser.
@@ -64,3 +53,21 @@ However, tabs and spaces and newlines are tokenized in a python compiler.
 
 Scanner - is dumb. only breaks up a text blob into word blocks. it doesn't know what the words mean\
 Lexer - is smart. it knows the rules of language A. the lexer follows them to tokenize a word. It knows what the word means
+
+
+# Syntax Analysis
+>the parse tree is built by looking at individual parts of the sentence and breaking down expressions into simpler parts.
+
+Tokens ---> Syntax tree
+
+>A parse tree is a really just a “diagrammed” form of a sentence; that sentence could be written in any language, which means that it could adhere to any set of grammatical rules.
+
+
+
+Source:  Medium.com - Vaidehi Joshi
+[A not so scary topic about compilers](https://medium.com/basecs/reading-code-right-with-some-help-from-the-lexer-63d0be3d21d)
+
+Phase 0 Language A\
+Phase 1: Lexical Analysis\
+Phase 2: Syntax Analysis
+
