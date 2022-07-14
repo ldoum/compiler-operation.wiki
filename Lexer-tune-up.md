@@ -1078,3 +1078,45 @@ The lexer is done now. Tune up complete. On to the parser!
 LEXER TUNE UP COMPLETE.
 
 Estimated time: 3.5 days.
+
+### 7/13/2022
+
+### 921 am
+
+Back to lexer tune up. New idea
+
+`Inside digit handler: `
+```
+            while (el.match(digits)) {
+				number += el;
+
+				if (readhead == expr.length - 1) {
+					break;
+				}
+				el = expr[++readhead];
+
+				//update this block for scientific notation.
+                //34E45  No
+                //5.6E45  Yes
+                //4.6E-7  Also yes
+				if (el.match(/[-+\.Ee]/)) {
+					number += el;
+					if (readhead == expr.length - 1) {
+						break;
+					}
+					el = expr[++readhead];
+				}
+			}
+
+```
+
+Updating feature for scientific notation token generation:
+
+```
+    } else if (number.match(/^(\d{1,2}\.[0-9]*[Ee]([-+]\d{1,2}|\d{1,2}))$/)) {
+		tokens.push({ type: 'scientific', value: number });	
+    }
+```
+
+### 809pm
+Lexer tune up is finally done.
