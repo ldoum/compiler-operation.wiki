@@ -302,6 +302,8 @@ Rewriting the regular expression of the TAB_INDENT constant from `/\t/` to `/^[ 
 ### 938pm
 Got rid of TAB_INDENT. Not needed.
 
-
+### 7/15/2022 1201pm
+Question since 2 hours ago: Can comments be tokenized?
+Absolutely not. Since comments are ignored anyway.
 
 
