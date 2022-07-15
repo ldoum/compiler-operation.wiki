@@ -54,6 +54,9 @@ However, tabs and spaces and newlines are tokenized in a python compiler.
 Scanner - is dumb. only breaks up a text blob into word blocks. it doesn't know what the words mean\
 Lexer - is smart. it knows the rules of language A. the lexer follows them to tokenize a word. It knows what the word means
 
+### 552pm
+>Lexemes are said to be a sequence of characters (alphanumeric) in a token. There are some predefined rules for every lexeme to be identified as a valid token. These rules are defined by grammar rules, by means of a pattern. A pattern explains what can be a token, and these patterns are defined by means of regular expressions. In programming language, keywords, constants, identifiers, strings, numbers, operators and punctuations symbols can be considered as tokens.
+
 
 # Syntax Analysis
 >the parse tree is built by looking at individual parts of the sentence and breaking down expressions into simpler parts.
