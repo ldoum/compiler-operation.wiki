@@ -1239,3 +1239,239 @@ Removing the invalid handler. I've decided to have the tokenizer ignore whitespa
 I think this is it! I'm finished with my tokenizer. Now to move on to the parser.
 
 Total amount of time spent: About 8 days
+
+# Lexical analysis in a nutshell - Modified version of my lexical analyzer
+## 1015pm 7/13/2022 Wednesday
+
+Go to compiler mod branch to see.
+
+# 7/13/2022 1130ish pm
+can i read through external file?
+
+### 12am 7/14/2022
+The answer is a resounding Yes.
+
+const {readFileSync} = require('fs');\
+print: readFileSync('./streamer.txt', 'utf-8')
+
+
+### 1238am
+Why my Lexer seemed to skip certain characters that could otherwise be used as a lexeme by other
+if statement blocks\
+
+I noticed that a final period character in the streamer.txt file was present in the input array,
+but my scanner ignored it entirely when loading up the lexeme array. In fact, the periods that were 
+in front of the alphabet characters and not separated by a white space were ignored as well.\
+
+It's because of how the block was made:
+
+```
+	if (char.match(/[A-Za-z]/)) {
+		var word = '';
+		//once the while loop reaches a character the match function is not looking for,
+		that loop terminates. The character may be a valid one that can be leximized by other
+		blocks, but it gets ignored entirely because when the statement is finished executing.
+		So instead, the scanner head moves on to the next element to be scanned.
+
+		while (char.match(/[A-Za-z]/)) {  
+			if (index + 1 == train.length - 1) {
+				break;
+			}
+			word += char;
+			char = train[++index];
+		}
+
+		divvy.push(word);
+		//But since I included this line as an experiment, the problem is solved. This line
+		moves the scanner head to the left by one on purpose so when the while loops that store a group
+		of characters terminate, the scanner will focus on the last element it scanned last and had it
+		stored as a multi char lexeme, but the scanner will move to the right by one as the statement block
+		is already done executing everything in there. So now the previously forgotten character will become
+		a lexeme.
+		char = train[--index] 
+	}
+```
+
+### 1240am
+The scanner works well now!
+
+### 112am
+Testing the improved scanner by copying and pasting a portion of the transcript of RWBY volume 7 chapter 9 for funsies.
+Minor flaw. The single quote handler got triggered by the apostrophe on the word aren't. The scanner thought that
+it was the start of the string literal.
+I will have to fix both of the quote handlers for ' and " characters
+
+### 120am
+"" is meant for string literals. ' is meant to be used as an apostrophe.
+Thought it would be a grand feature to handle string literals that look like 'this string'. But it was not a good feature
+
+### 450am
+Fixing the string literal handler now
+
+ ```
+	if (char.match(/["]/)) {
+		var dstring = '';
+		char = train[++index];
+		while (char.match(/[^"]/)) {
+			if (index + 1 == train.length - 1) {
+				break;
+			}
+			dstring += char;
+			char = train[++index];
+		}
+		//remove this line
+		char = train[++index];
+
+		divvy.push(dstring);
+		//remove this line too
+		char = train[--index]
+
+	} else 
+	//GET RID OF THIS BLOCK
+	if (char.match(/[']/)) {
+		var sstring = '';
+		char = train[++index];
+		while (char.match(/[^']/)) {
+			if (index + 1 == train.length - 1) {
+				break;
+			}
+			sstring += char;
+			char = train[++index];
+		}
+		char = train[++index];
+
+		divvy.push(sstring);
+		char = train[--index] 
+
+	}
+```
+### 516am
+File system read error. Lexeme array wouldn't print out to the terminal
+
+Solution:
+```
+const fileSystem = require("fs");
+var data = "";
+
+const readStream = fileSystem.createReadStream("input.txt");
+
+readStream.setEncoding("UTF8");
+
+readStream.on("data", (chunk) => {
+	data += chunk;
+});
+
+readStream.on("end", () => {
+	console.log(data);
+});
+
+readStream.on("error", (error) => {
+	console.log(error.stack);
+});
+
+
+```
+
+It works. Now to connect the read stream stuff to the lexical analyzer. Strike that. Theres an error.
+
+### 529am
+Back to readFileSync. Did I forget to include a space after the end of the file? Yes. Yes I did.
+
+### 554am
+Updated my string literal handler:
+
+```
+	if (char.match(/["]/)) {
+		var string = '';
+
+		//add opening quote
+		string += char;
+		char = train[++index];
+
+		while (!char.match(/["]/)) {
+			if (index == train.length - 1) {
+				break;
+			}
+			string += char;
+			char = train[++index];
+		}
+
+		//add closing quote
+		string += char;
+		char = train[++index];
+
+		divvy.push(string);
+		//leave this line alone.
+		char = train[--index]
+
+	} 
+
+```
+### 917am
+
+the break condition inside all 5 while loops of each scanner statement might be causing the problem of why
+the scanner can't properly display the lexemes after divvying up the text. The same issue happened 12 days 
+prior because of the lingering whitespace at the very end of the string that the lexer needed. since the while 
+loops used a match function to add a varied amount of specific characters which were searched by a regular expression
+and were proven valid, there had to be way to keep the while loops from either moving the scanner head out of bounds, or
+running forever as soon as the end of file is reached.
+
+
+### 250pm
+Possible solution:
+
+```
+		while (char.match(/[A-Za-z]/)) {
+			if (index == everything.length - 1) {
+				break;
+			} 
+			console.log(`Beep Beep ${index}`);
+			word += char;
+			char = everything[++index];
+
+			//adding this. next character is not the alphabet letter, break.
+			if (!char.match(/[A-Za-z]/)){
+				break;
+			}
+			
+		}
+```
+
+Didn't work.
+
+### 804pm
+Analysis - the while loop will still be stuck on the last valid character as the string if fully read.
+
+```
+		//rios
+		//char stuck on index 3 - s
+		while (char.match(/[A-Za-z]/)) {
+			
+				console.log(`Beep Beep ${index}`);
+				word += char; //r  i   o   s   
+                //change
+                if( index == everything.length - 1 ){
+                    break;
+                }  
+                char = everything[++index];
+		}
+
+```
+### 822pm 
+Last whitespace character after the final character serves as the end of the string. Use that. Literally
+no workarounds on that.
+
+### 904pm
+Making local lexeme variable for the scanner statement blocks to use.
+
+### 926pm
+Rewriting the regular expression of the TAB_INDENT constant from `/\t/` to `/^[ ]{4}$/`. Using the tab key seems impractical
+
+### 938pm
+Got rid of TAB_INDENT. Not needed.
+
+### 7/15/2022 1201pm
+Question since 2 hours ago: Can comments be tokenized?
+Absolutely not. Since comments are ignored anyway.
+
+
