@@ -1597,6 +1597,7 @@ writeFileSync function takes string values only.
 
 ### 233am
 Trying to print array contents that are objects.
+
 ```
 [
 	{ type: 'left_paren', value: '(' },
@@ -1610,7 +1611,9 @@ Trying to print array contents that are objects.
 	{ type: 'right_paren', value: ')' }
 ];
 ```
+
 `wordplay.txt`
+
 ```
 [object Object]
 [object Object]
@@ -1626,9 +1629,9 @@ Trying to print array contents that are objects.
 ### 1124am
 
 w3schools.com - solutions to display JavaScript objects
-* Displaying the Object Properties by name\
-* Displaying the Object Properties in a Loop\
-* Displaying the Object using Object.values()\
+* Displaying the Object Properties by name
+* Displaying the Object Properties in a Loop
+* Displaying the Object using Object.values()
 * Displaying the Object using JSON.stringify()
 ```
 
@@ -1664,7 +1667,7 @@ for (let index = 0; index < fruits.length; index++) {
 }
 see_all_tokens.toString()
 ```
-
+Results:
 ```
 type,value 
  number,2,type,value 
@@ -1691,7 +1694,7 @@ Tokenizer works!!!
 
 ### 341pm
 Note when enabling comment ignoring functionality: The scanner treats single line and multi line
-comment symbols as operator lexemes since they're made of characters / and * which are primarily used as
+comment symbols as operator lexemes since they're made of characters `/` and `*` which are primarily used as
 arithmetic operators.
 
 Move comment ignoring code from else statement to inside the operator lexeme statement in the lexer.
@@ -1737,5 +1740,27 @@ Move comment ignoring code from else statement to inside the operator lexeme sta
 Now the lexer can  better ignore single line comments
 
 ### 4pm
-Lexical Analyzer V2 is fully operational; for real this time
+Lexical Analyzer V2 is fully operational; for real this time\
 It can now write lexemes and tokens 1 line each to their respective files.
+
+### 649pm
+
+Testing the comment ignorer again. I think it is flawed. The while loop condition may cause the ignorer to not ignore
+stuff properly
+
+```
+			case "//":
+				//do I need to put ignorer code here too?
+			case "<start multi line comment symbol>":
+			case "<end multi line comment symbol>":	
+
+				//if case "/*", wouldn't the content just get ignored on that line only?
+				while(!wordup.match(/^(\n|\*\/)$/)){
+					wordup = divvy[++index]
+					if (index + 1 == divvy.length) {
+						break;
+					}
+				}
+				divvy[--index]
+				break;
+```
