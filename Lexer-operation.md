@@ -1589,3 +1589,153 @@ Using a separate file to print the data there. The source code characters were t
 1603 characters, 255 whitespaces.
 
 A section of a volume 1 chapter transcript was all it took.
+
+### 204am 7/16
+
+divvy array contents can now be written to wordplay.txt file.
+writeFileSync function takes string values only.
+
+### 233am
+Trying to print array contents that are objects.
+```
+[
+	{ type: 'left_paren', value: '(' },
+	{ type: 'name', value: 'add' },
+	{ type: 'number', value: '2' },
+	{ type: 'left_paren', value: '(' },
+	{ type: 'name', value: 'subtract' },
+	{ type: 'number', value: '4' },
+	{ type: 'number', value: '2' },
+	{ type: 'right_paren', value: ')' },
+	{ type: 'right_paren', value: ')' }
+];
+```
+`wordplay.txt`
+```
+[object Object]
+[object Object]
+[object Object]
+[object Object]
+[object Object]
+[object Object]
+[object Object]
+[object Object]
+[object Object]
+```
+
+### 1124am
+
+w3schools.com - solutions to display JavaScript objects
+* Displaying the Object Properties by name\
+* Displaying the Object Properties in a Loop\
+* Displaying the Object using Object.values()\
+* Displaying the Object using JSON.stringify()
+```
+
+### 1130am
+
+Found the solution.
+Object.keys(object1)\
+Object.values(object1)
+
+### 1208pm
+
+Almost close to getting the token info displayed correctly.
+
+`${Object.keys(fruits[0]).toString()} ${Object.values(fruits[0]).toString()}`
+
+```
+type,value number,2
+```
+
+### 1241pm
+Trying out Object.entries
+
+Returns an array of [all keys, all values] pairs.
+
+### 1259pm
+Getting even closer in seeing the object info
+
+```
+var see_all_tokens = []
+for (let index = 0; index < fruits.length; index++) {
+    see_all_tokens.push(`${Object.keys(fruits[index]).toString()} \n ${Object.values(fruits[index]).toString()}`)
+    
+}
+see_all_tokens.toString()
+```
+
+```
+type,value 
+ number,2,type,value 
+ number,8,type,value 
+ string,hera,type,value 
+ number,4,type,value 
+ left_paren,(,type,value 
+ name,multiply,type,value 
+ number,4,type,value 
+ number,17,type,value 
+ right_paren,)
+
+```
+
+### 104pm
+I can see the tokens now! 
+
+### 127pm
+
+Multiline comment symbols are throwing invalid operator warnings. Will need to fix my tokenizer code 
+
+### 130pm
+Tokenizer works!!!
+
+### 341pm
+Note when enabling comment ignoring functionality: The scanner treats single line and multi line
+comment symbols as operator lexemes since they're made of characters / and * which are primarily used as
+arithmetic operators.
+
+Move comment ignoring code from else statement to inside the operator lexeme statement in the lexer.
+
+
+```
+	} else if (wordup.match(/^[-&|!\+\*\/=<>%?]+$/)) {
+		switch (wordup){
+			case "<op symbol>":
+				bucks.push({type: 'operator' , value: wordup});
+				break;
+			//new
+			/*
+			case "//":
+			case "<start multi line comment symbol>":
+			case "<end multi line comment symbol>":
+				//to here
+				while(!wordup.match(/^(\n|\*\/)$/)){
+					wordup = divvy[++index]
+					if (index + 1 == divvy.length) {
+						break;
+					}
+				}
+				divvy[--index]
+				break;
+			default:
+				//so this line doesn't fire
+				console.log(`${wordup} is not a valid operator lexeme`)
+		}
+	//then erase else statement. you don't need it
+	} else {
+			//move this block from here
+			while(!wordup.match(/^(\n|\*\/)$/)){
+				wordup = divvy[++index]
+				if (index + 1 == divvy.length) {
+					break;
+				}
+			}
+			divvy[--index]
+		}
+```
+### 355pm
+Now the lexer can  better ignore single line comments
+
+### 4pm
+Lexical Analyzer V2 is fully operational; for real this time
+It can now write lexemes and tokens 1 line each to their respective files.
