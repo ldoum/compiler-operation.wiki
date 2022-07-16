@@ -1569,3 +1569,23 @@ The tempCodeRunnerFile.js file is keeping the Lexical Analyzer V2 from executing
 run my lexer. 
 
 Restarting VSCode to alleviate this problem.
+
+### 1213am 7/16/2022 Saturday
+The lexer v2 is now fully operational. Also, VSCode got updated to v1.69.1
+
+### 1245am
+```
+const content = 'Some content!';
+
+try {
+  fs.writeFileSync('/Users/joe/test.txt', content);
+  // file written successfully
+} catch (err) {
+  console.error(err);
+}
+```
+
+Using a separate file to print the data there. The source code characters were too much for the terminal to handle.
+1603 characters, 255 whitespaces.
+
+A section of a volume 1 chapter transcript was all it took.
