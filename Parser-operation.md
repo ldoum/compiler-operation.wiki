@@ -302,3 +302,17 @@ Breaking down JaimeBuild's parser. So I can reverse engineer it. Can the walk fu
 
 Because both functions share a variable named current. Both of JamieBuilds' and Siraj Raval's parsers use the variable to run the while loop that may act as a base case for the walk function. To prevent infinite recursion. And their walk functions use current to keep track of which token they are on.
 
+### 10 minutes later
+Apparently the while loop isn't needed after all. I was expecting the parser to crash. Actually, the walk function executed once and only parsed the first token. I'll need to put a for loop inside the walk function itself to alleviate this.
+
+```
+var tokens = [
+	{ type: 'number', value: '8' },  
+	{ type: 'number', value: '4' },
+	{ type: 'number', value: '2' },
+];
+
+{ type: 'Program', body: [ { type: 'NumberLiteral', value: '8' } ] }
+```
+
+
