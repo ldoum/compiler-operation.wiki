@@ -68,9 +68,25 @@ Tokens ---> Syntax tree
 
 ![image](https://user-images.githubusercontent.com/107377652/179385189-e331dd21-8acd-431c-9dd0-e38d37bab8cf.png)
 
+🎄 
+[Bubble sort em](https://medium.com/basecs/bubbling-up-with-bubble-sorts-3df5ac88e592)
+[Flip them trees](https://medium.com/basecs/how-to-not-be-stumped-by-trees-5f36208f68a7)
+[Self balanced](https://medium.com/basecs/busying-oneself-with-b-trees-78bbf10522e7)
+[Trie me](https://medium.com/basecs/compressing-radix-trees-without-too-many-tears-a2e658adb9a0)
+[Scrollin'](https://medium.com/basecs/demystifying-depth-first-search-a7c14cccf056)
+
+Analyzing...
+![image](https://user-images.githubusercontent.com/107377652/179398355-2b25df93-c571-4e86-ba0a-1a58eca09529.png)
+
+The parser can come up with a few different results in building the tree for the same grammar. The compiler will get confused because it doesn't know how to make sense out of the token set. Give the parser some rules.
+
+Responsibilities:\
+* When given a valid sequence of tokens, it must be able to generate a corresponding parse tree, following the syntax of the language.
+* When given an invalid sequence of tokens, it should be able to detect the syntax error and inform the programmer who wrote the code of the problem in their code.
+
+ 
 
 Source:  Medium.com - Vaidehi Joshi
-
 
 Phase 0 Language A\
 Phase 1: Lexical Analysis\
