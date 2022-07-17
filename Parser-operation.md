@@ -315,4 +315,22 @@ var tokens = [
 { type: 'Program', body: [ { type: 'NumberLiteral', value: '8' } ] }
 ```
 
+### 111pm 
+Having an issue with my parser. Honestly thought omitting the while loop in the parser and putting the loop in the walk function thats above the parser would work.
+
+```
+function parser(tokens) {
+
+	let ast = {
+		type: 'Base',
+		body: []
+	};
+
+        //executes once. Not the outcome I was going for 
+	ast.body.push(walk(/*some content here*/));
+	
+	return ast;
+
+}
+```
 
