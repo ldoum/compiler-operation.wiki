@@ -295,5 +295,10 @@ function helpMe(there){
 
 Breaking down JaimeBuild's parser. So I can reverse engineer it. Can the walk function be used outside the parser function itself?
 
-### 1046am Drew out the parsing algorithm:\
+### 1046am Drew out the parsing algorithm:
 ![20220717_104212](https://user-images.githubusercontent.com/107377652/179403867-bea21309-1178-4370-abff-4738f9c4d5dd.jpg)
+
+### 1204pm Why the walk function is inside the parser
+
+Because both functions share a variable named current. Both of JamieBuilds' and Siraj Raval's parsers use the variable to run the while loop that may act as a base case for the walk function. To prevent infinite recursion. And their walk functions use current to keep track of which token they are on.
+
