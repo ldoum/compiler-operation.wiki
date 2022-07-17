@@ -334,3 +334,5 @@ function parser(tokens) {
 }
 ```
 
+### 515pm Solution
+Make current variable global.
