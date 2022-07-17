@@ -36,6 +36,7 @@ Apparently there are six steps:
         - Information: 
             1. What type of lexeme is it? 
             2. What value does the lexeme hold?
+        - Defines the vocabulary
         4. Array of token objects
    
 
