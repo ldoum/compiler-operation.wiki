@@ -168,19 +168,20 @@ Tokens with unwanted character values: IGNORE
 ### 1217am 7/7/2022
 
 #### Traversing:
- *   -> Program (enter)
- *     -> CallExpression (enter)
- *       -> Number Literal (enter)
- *       <- Number Literal (exit)
- *       -> Call Expression (enter)
- *          -> Number Literal (enter)
- *          <- Number Literal (exit)
- *          -> Number Literal (enter)
- *          <- Number Literal (exit)
- *       <- CallExpression (exit)
- *     <- CallExpression (exit)
- *   <- Program (exit)
-
+```
+    -> Program (enter)
+      -> CallExpression (enter)
+        -> Number Literal (enter)
+        <- Number Literal (exit)
+        -> Call Expression (enter)
+           -> Number Literal (enter)
+           <- Number Literal (exit)
+           -> Number Literal (enter)
+           <- Number Literal (exit)
+        <- CallExpression (exit)
+      <- CallExpression (exit)
+    <- Program (exit)
+```
 
 function traverser(ast, visitor) {
 
@@ -293,3 +294,6 @@ function helpMe(there){
 ### 749am 7/17/2022
 
 Breaking down JaimeBuild's parser. So I can reverse engineer it. Can the walk function be used outside the parser function itself?
+
+### 1046am Drew out the parsing algorithm:\
+![20220717_104212](https://user-images.githubusercontent.com/107377652/179403867-bea21309-1178-4370-abff-4738f9c4d5dd.jpg)
