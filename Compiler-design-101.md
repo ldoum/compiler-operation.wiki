@@ -57,6 +57,7 @@ Lexer - is smart. it knows the rules of language A. the lexer follows them to to
 ### 552pm 7/15/22
 >Lexemes are said to be a sequence of characters (alphanumeric) in a token. There are some predefined rules for every lexeme to be identified as a valid token. These rules are defined by grammar rules, by means of a pattern. A pattern explains what can be a token, and these patterns are defined by means of regular expressions. In programming language, keywords, constants, identifiers, strings, numbers, operators and punctuations symbols can be considered as tokens.
 
+[Lexing](https://medium.com/basecs/reading-code-right-with-some-help-from-the-lexer-63d0be3d21d)
 
 # Syntax Analysis
 >the parse tree is built by looking at individual parts of the sentence and breaking down expressions into simpler parts.
@@ -65,10 +66,11 @@ Tokens ---> Syntax tree
 
 >A parse tree is a really just a “diagrammed” form of a sentence; that sentence could be written in any language, which means that it could adhere to any set of grammatical rules.
 
+![image](https://user-images.githubusercontent.com/107377652/179385189-e331dd21-8acd-431c-9dd0-e38d37bab8cf.png)
 
 
 Source:  Medium.com - Vaidehi Joshi
-[A not so scary topic about compilers](https://medium.com/basecs/reading-code-right-with-some-help-from-the-lexer-63d0be3d21d)
+
 
 Phase 0 Language A\
 Phase 1: Lexical Analysis\
