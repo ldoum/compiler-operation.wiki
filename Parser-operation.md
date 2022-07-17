@@ -290,4 +290,6 @@ function helpMe(there){
 ```
 ?
 
-////To be continued//////
+### 749am 7/17/2022
+
+Breaking down JaimeBuild's parser. So I can reverse engineer it. Can the walk function be used outside the parser function itself?
