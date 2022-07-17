@@ -1590,6 +1590,7 @@ Using a separate file to print the data there. The source code characters were t
 
 A section of a volume 1 chapter transcript was all it took.
 
+
 ### 204am 7/16
 
 divvy array contents can now be written to wordplay.txt file.
@@ -1633,7 +1634,7 @@ w3schools.com - solutions to display JavaScript objects
 * Displaying the Object Properties in a Loop
 * Displaying the Object using Object.values()
 * Displaying the Object using JSON.stringify()
-```
+
 
 ### 1130am
 
@@ -1686,7 +1687,6 @@ type,value
 I can see the tokens now! 
 
 ### 127pm
-
 Multiline comment symbols are throwing invalid operator warnings. Will need to fix my tokenizer code 
 
 ### 130pm
@@ -1764,3 +1764,66 @@ stuff properly
 				divvy[--index]
 				break;
 ```
+### 649pm
+
+Testing the comment ignorer again. I think it is flawed. The while loop condition may cause the ignorer to not ignore
+stuff properly
+
+```
+			case "//":
+				//do I need to put ignorer code here too?
+			case "<start multi line comment symbol>":
+			case "<end multi line comment symbol>":	
+
+				//if case "/*", wouldn't the content just get ignored on that line only?
+				while(!wordup.match(/^(\n|\*\/)$/)){
+					wordup = divvy[++index]
+					if (index + 1 == divvy.length) {
+						break;
+					}
+				}
+				divvy[--index]
+				break;
+```
+### 823pm
+Testing the comment ignorer with lines of character Jacques Schnee from RWBY Volume 7 chapters 4 to 9.
+All 59 lines. Now 38 lines.
+
+### 1017pm
+4512 input characters, 792 whitespaces
+The tokenizer is not firing
+
+```
+?! is not a valid operator lexeme
+!? is not a valid operator lexeme
+```
+
+The files are not in the right filepath. Also, the blob is too big.  
+
+### 1047pm
+
+```
+			case "//":
+			case "<start multi line comment symbol>":
+			case "<end multi line comment symbol>":	 //Is causing to tokenizer to not execute entirely.
+				while(!wordup.match(/^(\n|\*\/)$/)){
+					wordup = divvy[++index]
+					if (index + 1 == divvy.length) {
+						break;
+					}
+				}
+				divvy[--index] //that line may be unnecessary. Make this block skip the closing multiline comment symbol
+				break;
+```
+Actually, leave the "<end multi line comment symbol>" case alone.  It'll keep the default case from firing.
+
+### 1059pm
+As I suspected. The multi line comment ignorer's condition is bad. The ignorer stopped after reaching the newline
+
+### 1115pm
+The multi line ignorer is working flawlessly now. I also copy and pasted that code in the `//` case
+The prefix decrementer was actually causing the problem of the lexer not tokenizing. So now the lexer can handle massive
+source code blobs.
+
+### 1120pm
+Hopefully this is the last time I'm documenting this. The Lexer V2 is now fully operational. Absolutely operational. 100% fully operational.
