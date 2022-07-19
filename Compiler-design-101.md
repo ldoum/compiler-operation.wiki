@@ -84,7 +84,12 @@ Responsibilities:
 * When given a valid sequence of tokens, it must be able to generate a corresponding parse tree, following the syntax of the language.
 * When given an invalid sequence of tokens, it should be able to detect the syntax error and inform the programmer who wrote the code of the problem in their code.
 
- 
+7/19/2022 130ish am
+Parse tree - Complete representation. Has all characters whether they're important or not
+AST - Abstract Syntax Tree; abstract representation of the input. Some characters like the parentheses and brackets are not included.
+
+Ast is easier to work with so i'll use that
+
 
 Source:  Medium.com - Vaidehi Joshi
 
