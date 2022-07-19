@@ -336,3 +336,6 @@ function parser(tokens) {
 
 ### 515pm Solution
 Make current variable global.
+
+### 1218pm 7/19/2022
+Learning about trees since yesterday afternoon. Still a bit stumped on them 
