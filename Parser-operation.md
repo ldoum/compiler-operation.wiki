@@ -337,5 +337,8 @@ function parser(tokens) {
 ### 515pm Solution
 Make current variable global.
 
+### 518pm 7/17
+The parser works now.
+
 ### 1218pm 7/19/2022 Parser help
 Learning about trees since yesterday afternoon. Still a bit stumped on them. Made a playlist on trees to help me out with learning postorder, preorder, and inorder traversal. Figured it would clarify how I should establish the order of importance like in PEMDAS.
