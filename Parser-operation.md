@@ -341,4 +341,459 @@ Make current variable global.
 The parser works now.
 
 ### 1218pm 7/19/2022 Parser help
-Learning about trees since yesterday afternoon. Still a bit stumped on them. Made a playlist on trees to help me out with learning postorder, preorder, and inorder traversal. Figured it would clarify how I should establish the order of importance like in PEMDAS.
+Learning about trees since yesterday afternoon. Still a bit stumped on them. Made a YouTube playlist on trees to help me out with learning postorder, preorder, and inorder traversal. Figured it would clarify how I should establish the order of importance like in PEMDAS.
+
+
+### 7/19/2022 226am
+The parser turns tokens into nodes in order. 0 to n-1
+
+### 355am Good AST
+Discovered ASTExplorer
+[AST Maker](https://astexplorer.net/)
+
+### 4 minutes later
+```
+let tips = [
+  "Click on any AST node with a '+' to expand it",
+
+  "Hovering over a node highlights the \
+   corresponding location in the source code",
+
+  "Shift click on an AST node to expand the whole subtree"
+];
+
+function printTips() {
+  tips.forEach((tip, i) => console.log(`Tip ${i}:` + tip));
+}
+```
+
+Checked the Ast for this. That is a lot of shit for this source code here
+
+### 412am
+Time to get started.
+
+### Since 202pm
+Node types:
+
+for example, parse this:
+
+    function foogiano(x, y, z)
+    {
+        let w = 6
+        return x + y * z - w;
+    }
+
+//Functions
+```
+        {
+            type: 'DeclareFunction',
+			name: token.value,       //foogiano
+			args: []                 //Id objects w values x, y, and z
+            stmts: [
+                //all statements inside this block live here
+            ]
+        }
+//commas ignored.
+```
+
+//Declaring variables
+let w = 6
+```
+    //variable #1
+    {
+        type: 'DeclareThisVariable'
+        kind: 'let'
+        id: {
+                type: 'Identifier',
+				value: token.value   //w
+            }
+        init: {
+                type: 'NumberLiteral',
+				value: token.value   //6
+            }
+            /*
+            or: ["A","B"]
+            {
+                type: 'ArrayExpr',
+				elements: [
+                    {
+                        type: 'StringLiteral',
+				        value: token.value     //"A"
+                    },
+                    {
+                        type: 'StringLiteral',
+				        value: token.value     //"B"
+                    },
+                ]
+            }
+            //Brackets ignored.
+            */
+        }
+    }
+    //variable #2
+    {
+
+    }
+    //equal sign, commas, and semicolons ignored.
+```
+
+
+//for loop
+for(let i = 0; i < 5; i++){
+  
+}
+
+```
+{
+    type:'ForLoopStatement'
+    init: <VariableDeclare>
+    cond: <BinaryExpr> left i, right 5, op <
+    update: {
+        operator: ++
+        prefix: false
+        arg: {
+            Id, i
+        }
+    }
+    stmts: [
+        //body here
+    ]
+}
+
+```
+
+//while loop
+let i=0
+while( i < 5){
+  
+i++
+}
+```
+{
+    <VariableDeclare>
+}
+{
+    type:'WhileLoopStatement'
+    cond: <BinaryExpr> left i, right 5, op <
+    
+    stmts: [
+        //body here
+        update: {
+        operator: ++
+        prefix: false
+        arg: {
+                Id, i
+            }
+        }
+    ]
+}
+
+```
+
+
+//conditional statements
+if(answer >= 90){
+    console.log("Yes")
+} else if(answer >= 80){
+    console.log("Ok")
+} else {
+    console.log("Ehh")
+}
+
+```
+{
+    type: 'IfStatement'
+    cond: {
+        left: {
+            type: 'Identifier'
+            value: 'answer'
+        }
+        operator: '>='
+        right: {
+            type: 'NumberLiteral'
+            value: '90'
+        }
+    }
+    then: [
+        //if 90 or higher, Yes
+    ]
+    else: [
+        //if lower than 90
+        {
+            type: 'IfStatement'
+            cond: {
+                left: {
+                    type: 'Identifier'
+                    value: 'answer'
+                }
+                operator: '>='
+                right: {
+                    type: 'NumberLiteral'
+                    value: '80'
+                }
+            }
+            then: [
+            //if 80 or higher, ok
+            ]
+            else: [
+            //if lower than 80
+            //other stuff here
+            ]
+        }
+    ]
+}
+
+```
+
+//return stmt
+```
+{
+    type: 'ReturnStatement'
+    returnstmt: {
+        //some stuff later
+    }
+}
+
+//colon ignored*
+```
+
+//call function
+foogiano(9,8,7)
+```
+{
+    type: 'CallFunction',
+	name: token.value,       //foogiano
+	args: []                 //NumberLiteral objects w values 9, 8, and 7
+}
+//commas and semicolons ignored.
+
+```
+
+//Access array element  alex[4]
+```
+{
+    type: 'MemberExpression'
+    name: 'alex'
+    find: {
+        type: 'NumberLiteral',
+		value: token.value
+    }
+
+}
+```
+
+//Assign new value to existing variable
+result = "Yes"
+```
+{
+    type: 'AssignItSomething'
+    left: {
+        type: 'identifier'
+        value: 'result'
+    }
+    op: '=' //or +=
+    right: {
+        type: 'StringLiteral'
+        value: 'Yes'
+    }
+}
+
+```
+
+//Parse this object:
+var character = {
+	name: 'Mando',
+  	age: 38,
+  	friends:{
+    	name: 'Baby Yoda',
+      	name: 'Cara Dune',
+      	name: 'Greef Karga',
+    },
+  	weapons:["Knives","Birds","Guns","Bombs","Darksaber"]
+
+}
+
+```
+{
+        type: 'DeclareThisVariable'
+        kind: 'let'
+        id: {
+                type: 'Identifier',
+				value: token.value   
+            }
+        init: {
+                type: 'DefineObject'
+                properties: [
+                    {
+                        type: 'ThisProperty'
+                        key: 'name'
+                        value: 'Mando'
+                    }
+                    ...
+                    {
+                        type: 'ThisProperty'
+                        key: 'friends'
+                        value: {
+                            type: 'DefineObject'
+                            properties: [
+                                {
+                                    type: 'ThisProperty'
+                                    key: 'name1'
+                                    value: 'Baby Yoda'
+                                }
+                                ...
+                            ]
+                        }
+                    }
+                    {
+                        type: 'ThisProperty'
+                        key: 'weapons'
+                        value: {
+                            type: ArrayExpr
+                            elements: [
+                                {
+                                    type: 'StringLiteral',
+				                    value: token.value     //Knives
+                                }
+                            ]
+                        }
+
+                    }
+                ]
+            }
+            
+        }
+    }
+
+
+```
+
+### Notes 7/19
+1111pm - Syntax analysis is a more intimidating topic than lexical analysis. I'm currently simplifying the ast nodes so I can understand the generic logical structure.
+ASTExplorer like regex101 is very helpful. But it's a little too detailed.
+
+### 7/20
+414pm - Got confused on how to define Callexpression and Memberexpression node types in the ast diagram
+
+```
+StackOverflow:
+
+func() is a CallExpression
+thing.func is a MemberExpression
+    thing is the object of the MemberExpression
+    func is the property of the MemberExpression
+thing.func() is a MemberExpression within a CallExpression - So expression statement. 432pm
+    thing.func is the callee of the CallExpression
+```
+
+So:  
+console.log("Yes")  <-- Expr stmt; deffo dot operator in ast diagram\
+console <-- object
+log <--- property
+
+console.log(...) <---function call. Actually not a dot op. Punctuations get ignored in ast.
+
+Parent is CallExpression node. Or simply Call node.
+
+Also, found a website that explains grammar rules for javascript parsing.
+[All Grammar Rules](https://btmills.github.io/parserapi/#Node)
+#### end notes.
+
+### 749pm Unrelated to parser
+Intermediate code generation - deep copying asts 
+
+`let obj2 = JSON.parse(JSON.stringify(obj1))`
+
+### Now back to parser
+
+### 824ish pm
+
+//Swtich statement parsing
+switch(letter){
+    case 'a':
+        break;
+    case 'b':
+        break;
+    default:
+
+}
+
+```
+{
+    type: 'SwitchStatement'
+    test: {
+        variable named letter
+    }
+    cases: [
+        {
+            type: 'ThisCaseStatement'
+            match: {
+                id named 'a'
+            }
+            then: [
+                //some code here
+                {
+                    //break is optional
+                    type: 'BreakStatement'
+                }
+            ]
+        }
+        {
+            type: 'ThisCaseStatement'
+            match: {
+                id named 'b'
+            }
+            then: [
+                //some code here
+                {
+                    type: 'BreakStatement'
+                }
+            ]
+        }
+        {
+            type: 'DefaultCaseStatement'
+            else: [
+                //some code here
+                {
+                    type: 'BreakStatement'
+                }
+            ]
+        }
+    ]
+}
+
+```
+
+### 957pm 7/20/22
+Set PEMDAS rules for parser. ASTExplorer got the return statement hierarchy wrong.\
+Statement: x + y * z - w\
+Should be:
+```
+            *
+          /   \
+        +      -
+       / \    / \
+      x   y  z   w
+```
+
+ASTExplorer got:
+```
+            -
+          /   \
+        +      w
+       / \
+      x   *
+         / \
+        y   z
+```
+
+### 1006pm Mistake on my part.
+ASTExplorer actually got it right. higher level nodes are the later steps, lower level nodes are the earlier steps.
+
+### 1126pm Done with AST diagram drawings
+Before I went on to rebuilding the walk function, I wanted to draw out syntax tree diagrams based on what ASTExplorer generated; just to help me define 
+my node objects. And to visualize how the walk function actually arranges the tokens into a tree.\
+Again, the terminology for the ast info was verbose, so I gave different property names for the nodes because I wanted to make the ast info clearer.\ 
+
+### AST Analysis since this morning:
+![20220720_234540](https://user-images.githubusercontent.com/107377652/180126359-caf65c61-b122-4292-8f6c-c900a703b16b.jpg)
