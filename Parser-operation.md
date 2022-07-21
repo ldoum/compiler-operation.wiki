@@ -377,10 +377,10 @@ Node types:
 
 for example, parse this:
 
-    function foogiano(x, y, z)
-    {
-        let w = 6
-        return x + y * z - w;
+    function foogiano(x, y, z)\
+    {\
+        let w = 6\
+        return x + y * z - w;\
     }
 
 //Functions
@@ -438,8 +438,8 @@ let w = 6
 ```
 
 
-//for loop
-for(let i = 0; i < 5; i++){
+//for loop\
+for(let i = 0; i < 5; i++){\
   
 }
 
@@ -462,11 +462,11 @@ for(let i = 0; i < 5; i++){
 
 ```
 
-//while loop
-let i=0
-while( i < 5){
+//while loop\
+let i=0\
+while( i < 5){\
   
-i++
+i++\
 }
 ```
 {
@@ -491,13 +491,13 @@ i++
 ```
 
 
-//conditional statements
-if(answer >= 90){
-    console.log("Yes")
-} else if(answer >= 80){
-    console.log("Ok")
-} else {
-    console.log("Ehh")
+//conditional statements\
+if(answer >= 90){\
+    console.log("Yes")\
+} else if(answer >= 80){\
+    console.log("Ok")\
+} else {\
+    console.log("Ehh")\
 }
 
 ```
@@ -582,7 +582,7 @@ foogiano(9,8,7)
 }
 ```
 
-//Assign new value to existing variable
+//Assign new value to existing variable\
 result = "Yes"
 ```
 {
@@ -600,15 +600,15 @@ result = "Yes"
 
 ```
 
-//Parse this object:
-var character = {
-	name: 'Mando',
-  	age: 38,
-  	friends:{
-    	name: 'Baby Yoda',
-      	name: 'Cara Dune',
-      	name: 'Greef Karga',
-    },
+//Parse this object:\
+var character = {\
+	name: 'Mando',\
+  	age: 38,\
+  	friends:{\
+    	name1: 'Baby Yoda',\
+      	name2: 'Cara Dune',\
+      	name3: 'Greef Karga',\
+    },\
   	weapons:["Knives","Birds","Guns","Bombs","Darksaber"]
 
 }
@@ -669,7 +669,7 @@ var character = {
 ```
 
 ### Notes 7/19
-1111pm - Syntax analysis is a more intimidating topic than lexical analysis. I'm currently simplifying the ast nodes so I can understand the generic logical structure.
+1111pm - Syntax analysis is a more intimidating topic than lexical analysis. I'm currently simplifying the ast nodes so I can understand the generic logical structure.\
 ASTExplorer like regex101 is very helpful. But it's a little too detailed.
 
 ### 7/20
@@ -688,14 +688,14 @@ thing.func() is a MemberExpression within a CallExpression - So expression state
 
 So:  
 console.log("Yes")  <-- Expr stmt; deffo dot operator in ast diagram\
-console <-- object
+console <-- object\
 log <--- property
 
 console.log(...) <---function call. Actually not a dot op. Punctuations get ignored in ast.
 
 Parent is CallExpression node. Or simply Call node.
 
-Also, found a website that explains grammar rules for javascript parsing.
+Also, found a website that explains grammar rules for javascript parsing.\
 [All Grammar Rules](https://btmills.github.io/parserapi/#Node)
 #### end notes.
 
@@ -708,13 +708,13 @@ Intermediate code generation - deep copying asts
 
 ### 824ish pm
 
-//Swtich statement parsing
-switch(letter){
-    case 'a':
-        break;
-    case 'b':
-        break;
-    default:
+//Switch statement parsing\
+switch(letter){\
+    case 'a':\
+        break;\
+    case 'b':\
+        break;\
+    default:\
 
 }
 
