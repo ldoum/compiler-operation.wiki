@@ -797,3 +797,9 @@ Again, the terminology for the ast info was verbose, so I gave different propert
 
 ### AST Analysis since this morning:
 ![20220720_234540](https://user-images.githubusercontent.com/107377652/180126359-caf65c61-b122-4292-8f6c-c900a703b16b.jpg)
+![20220720_234552](https://user-images.githubusercontent.com/107377652/180126432-06e6fff7-94c1-4eee-978f-f6c70a2deed2.jpg)
+![20220720_234604](https://user-images.githubusercontent.com/107377652/180126449-89e565d3-0adf-4b1e-989a-3d2ef4499f41.jpg)
+![20220720_234610](https://user-images.githubusercontent.com/107377652/180126465-e15e56fd-d2e8-4cec-ae7e-b245f3d6e5e8.jpg)
+
+
+
