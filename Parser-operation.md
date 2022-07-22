@@ -801,5 +801,139 @@ Again, the terminology for the ast info was verbose, so I gave different propert
 ![20220720_234604](https://user-images.githubusercontent.com/107377652/180126449-89e565d3-0adf-4b1e-989a-3d2ef4499f41.jpg)
 ![20220720_234610](https://user-images.githubusercontent.com/107377652/180126465-e15e56fd-d2e8-4cec-ae7e-b245f3d6e5e8.jpg)
 
+### 1210am 7/21
+
+Building the walk function to handle
+`answer = 4 + 6 + 7^2 - ( 4*8 / 2 )`
+Total of tokens is 17.
+I can't just have my parser build a node from left to right in the tokens array.
+
+Should parse:
+```
+
+                Program
+                  |
+                  |
+                  =
+                /   \
+           answer    +
+                    / \
+                   4   +
+                      /  \
+                     6    -
+                        /   \
+                       ^     *
+                      / \   / \
+                     7   2 4   /
+                             /   \
+                            8     2
+```
+
+### 1255am
+Learning how to erase all array contents.
+[Flush Array](https://www.tutorialspoint.com/in-javascript-how-to-empty-an-array)\
+`arr.splice(0, arr.length)`
+
+### 854am
+Constructing walk function now.
+Question: Do I use a stack to push arithmetic stuff in order temporarily? And then pop them as nodes?
+
+### 1002am
+Focus on one statement at a time. Starting with switch statements.
+For now, the parser can handle switch statements. Specifically keywords switch, case, and default.
+The Identifier type node has already been made
+
+### 1027am
+Ran into tokenizing bug. Tried to write
+```
+switch(mythic){
+    case "cersi":
+        break
+    case "leonidas":
+        break
+    case "starro":
+        break
+    default:
+} 
+```
+but got 18 tokens:
+```
+{  type: 'reserved' , value: 'switch'  },
+{  type: 'punctuator' , value: '('  },
+{  type: 'identifier' , value: 'mythic'  },
+{  type: 'reserved' , value: 'case'  },
+{  type: 'string' , value: '"cersi"'  },
+{  type: 'punctuator' , value: ':'  },
+{  type: 'reserved' , value: 'break'  },
+{  type: 'reserved' , value: 'case'  },
+{  type: 'string' , value: '"leonidas"'  },
+{  type: 'punctuator' , value: ':'  },
+{  type: 'reserved' , value: 'break'  },
+{  type: 'reserved' , value: 'case'  },
+{  type: 'string' , value: '"starro"'  },
+{  type: 'punctuator' , value: ':'  },
+{  type: 'reserved' , value: 'break'  },
+{  type: 'reserved' , value: 'default'  },
+{  type: 'punctuator' , value: ':'  },
+{  type: 'punctuator' , value: '}'  },
+```
+Should be 20 tokens. Both punctuators ) and { are missing because of this punctuator lexing algorithm in the scanner:
+
+#### To lexer
+```
+if (char.match(PUNCTUATION)) {
+		
+    //Actually this whole loop itself is causing the issue. It's also not needed at all.
+		while (char.match(PUNCTUATION)) {
+			if (index + 1 == everything.length) {
+				break;
+			}
+			
+			lexeme += char; //this line is causing the issue.
+			char = everything[++index];
+		}
+
+		divvy.push(lexeme);
+		char = everything[--index]  //remove this too
+
+	} 
+```
+How did I miss that?
+
+Fixing:
+```
+if (char.match(PUNCTUATION)) {
+		lexeme = char; 
+		divvy.push(lexeme);
+	}
+```
+
+### 1037am Lexer Bug squashed
+The punctuator characters are a lexeme. Don't add them together
+
+#### Back to parser
+
+Priorities:
+1. Switch statements
+  keywords: switch, case, default, break, return*
+2. If else statements
+  keywords: if, else
+3. Loops
+  keywords: const, let, var, for, while, of, in
+
+### 1126am Still Building Node Algorithm components to parse the switch statement
+Drawing typical switch syntax to visualize what the parser will focus on. Obviously, the parser will ignore some punctuators like: ( , ), {, }, and :
+
+![20220721_115752](https://user-images.githubusercontent.com/107377652/180338813-7cc95535-4575-416e-bfeb-a6a8261515fa.jpg)
+![20220721_204941](https://user-images.githubusercontent.com/107377652/180338833-ead92b7f-544f-403f-a380-ebd6afe49f34.jpg)
+
+
+### 129pm Small hiccup in switch maker algorithm
+Ran into trouble with the while loop inside case switch of switch statement testing for the matching reserved token name.
+Used an if statement instead.
+
+### 745pm Trouble and frustration
+Having the walk function build an ast for switch statements is harder than anticipated. Also, the terminal can't display nested objects and arrays
+
 
 
