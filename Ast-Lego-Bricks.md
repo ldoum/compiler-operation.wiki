@@ -492,7 +492,7 @@ default:
 }
 ```
 
-### A literal token.
+### A literal token. For number literal tokens, decimal numbers and scientific notation inputs are also accepted
 ```
 {
     type: "Literal";
