@@ -936,4 +936,118 @@ Used an if statement instead.
 Having the walk function build an ast for switch statements is harder than anticipated. Also, the terminal can't display nested objects and arrays
 
 
+### 914pm 
+Simplified the switch statement complexity by splitting them in two.
+
+switchStmt1 - discriminant is token.type
+
+switchStmt2 - discriminant is token.value
+
+### 10 minutes later
+
+The parser is not parsing the switch case properly.
+
+```
+[
+    { type: 'SwitchStatement', test: [Object], cases: [] }, 
+      /* ast.body
+      {
+        type: 'SwitchStatement',
+        test: { type: 'Identifier', value: 'mythic' },
+        cases: []
+      },
+      */
+    { type: 'ThisCaseStatement', match: {}, then: [] },
+    { type: 'StringLiteral', value: '"cersi"' },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'ThisCaseStatement', match: {}, then: [] },
+    { type: 'StringLiteral', value: '"leonidas"' },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'ThisCaseStatement', match: {}, then: [] },
+    { type: 'StringLiteral', value: '"starro"' },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'DefaultCaseStatement', else: [] },
+    { type: 'BreakStatement', action: 'jump' },
+    { type: 'BreakStatement', action: 'jump' }
+]
+```
+
+Should be:
+```
+{
+  type: 'Program',
+  body: [
+    { type: 'SwitchStatement', 
+      test: { type: 'Identifier', value: 'mythic' }, 
+      //Expected
+      cases: [
+        { type: 'ThisCaseStatement', 
+          match: { type: 'StringLiteral', value: '"cersi"' }, 
+          then: [
+            { type: 'BreakStatement', action: 'jump' },
+          ] 
+        }, 
+        { type: 'ThisCaseStatement', 
+          match: { type: 'StringLiteral', value: '"leonidas"' }, 
+          then: [
+            { type: 'BreakStatement', action: 'jump' },
+          ] 
+        }, 
+        { type: 'ThisCaseStatement', 
+          match: { type: 'StringLiteral', value: '"starro"' }, 
+          then: [
+            { type: 'BreakStatement', action: 'jump' },
+          ] 
+        },
+        { type: 'DefaultCaseStatement', 
+          else: [] 
+        },
+
+      ] 
+    },
+    
+```
+
+### 328pm 7/22
+AST explorer
+
+Location data - index of **all** characters. Starting index to ending index
+Also: object to string, `JSON.stringify(thisobject)`
+
+### 437pm
+I CAN NOW SEE MY AST'S !!!!!!
+
+*JSON stringified*
+
+`{"type":"Program","body":[{"type":"CallExpression","name":"subtract","args":[{"type":"NumLiteral","value":"2"},{"type":"NumLiteral","value":"2"}]}]}`
+
+Better readability:
+```
+{   "type":"Program",
+    "body":[
+          { "type":"CallExpression",
+            "name":"subtract",
+            "args":[
+                { "type":"NumLiteral",
+                  "value":"2"},
+                { "type":"NumLiteral",
+                  "value":"2"}
+                ]
+          }
+        ]
+}
+```
+
+My terminal can now display nested objects and arrays. But its a lot to unnest.
+Luckily, the strings can be arranged for better readability
+
+### 538pm
+Going to build an algorithm that will indent and tab the now string typed ast when it sees a comma, or left { or left [
+
+### 847pm - Bug 2 squashed. 
+The single line comment ignorer was malfunctioning since I had my scanner push "<newline>" lexemes instead of "\n" lexemes which the ignorer was looking for to stop looping
+
 
