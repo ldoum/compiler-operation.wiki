@@ -25,6 +25,12 @@ A function declaration or expression.
     body: BlockStatement 
 }
 ```
+```
+Syntax:
+function <id>(<params>){
+<body>
+}
+```
 
 # Statements
 Any statement.
@@ -36,6 +42,12 @@ Any statement.
     body: [ Statement ];
 }
 ```
+```
+Syntax:
+function e(){
+<body>
+}
+```
 
 ### An expression statement, i.e., a statement consisting of a single expression.
 ```
@@ -45,7 +57,7 @@ Any statement.
 }
 ```
 
-### An if statement.
+### An if statement. else statement is the alternate property key.
 ```
 {
     type: "IfStatement";
@@ -54,6 +66,17 @@ Any statement.
     alternate: Statement | null;
 }
 ```
+```
+Syntax:
+if (<test>){
+    <consequent>
+} else if (<test>){
+    <consequent>
+} else {
+    <alternate>
+}
+if(<test>){<consequent>}
+```
 
 ### A break statement.
 ```
@@ -61,12 +84,20 @@ Any statement.
     type: "BreakStatement";
 }
 ```
+```
+Syntax:
+break;
+```
 
 ### A continue statement.
 ```
 {
     type: "ContinueStatement";
 }
+```
+```
+Syntax:
+continue;
 ```
 
 ### A switch statement.
@@ -79,6 +110,12 @@ The lexical flag is metadata indicating whether the switch statement contains an
     cases: [ SwitchCase ];
 }
 ```
+```
+Syntax:
+switch(<discriminant>){
+   <cases>
+}
+```
 
 ### A return statement.
 ```
@@ -86,6 +123,10 @@ The lexical flag is metadata indicating whether the switch statement contains an
     type: "ReturnStatement";
     argument: Expression | null;
 }
+```
+```
+Syntax:
+return <argument>
 ```
 
 ### A throw statement.
@@ -114,6 +155,12 @@ The lexical flag is metadata indicating whether the switch statement contains an
     body: Statement;
 }
 ```
+```
+Syntax:
+while(<test>){
+   <body>
+}
+```
 
 ### A do/while statement.
 ```
@@ -132,6 +179,12 @@ The lexical flag is metadata indicating whether the switch statement contains an
     test: Expression | null;
     update: Expression | null;
     body: Statement;
+}
+```
+```
+Syntax:
+for(<init>;<test>;<update>){
+   <body>
 }
 ```
 
@@ -211,12 +264,17 @@ Any expression node.
 
 A literal property in an object expression can have either a string or number as its value.
 
-Ordinary property initializers have a kind value "init"; getters and setters have the kind values "get" and "set", respectively.
+Paired with the property key init
 ```
 {
     type: "ObjectExpression";
     properties: [ Property ];
 }
+```
+```
+Syntax:
+var obj = <properties>
+
 ```
 
 ### A function expression.
@@ -273,6 +331,10 @@ UnaryOperators: `"-" | "+" | "!" | "~" | "typeof" | "void" | "delete"`
     right: Expression;
 }
 ```
+```
+Syntax:
+(<left> <operator> <right>)
+```
 BinaryOperators: `"==" | "!=" | "===" | "!==" | "<" | "<=" | ">" | ">=" | "<<" | ">>" | ">>>" | "+" | "-" | "*" | "/" | "%" | "&" | "|" | "^" | "in" | "instanceof"`
 
 
@@ -286,11 +348,15 @@ BinaryOperators: `"==" | "!=" | "===" | "!==" | "<" | "<=" | ">" | ">=" | "<<" |
     right: Expression;
 }
 ```
+```
+Syntax:
+(<left> <operator> <right>)
+```
 AssignmentOperators: `"=" | "+=" | "-=" | "*=" | "/=" | "%=" | "<<=" | ">>=" | ">>>=" | "|=" | "^=" | "&="` 
     
 
 
-### An update (increment or decrement) operator expression.
+### An update (increment or decrement) operator expression. prefix === true if operator comes before the expression; prefix === false if operator comes after
 ```
 {
     type: "UpdateExpression";
@@ -298,6 +364,10 @@ AssignmentOperators: `"=" | "+=" | "-=" | "*=" | "/=" | "%=" | "<<=" | ">>=" | "
     argument: Expression;
     prefix: boolean;
 }
+```
+```
+Syntax:
+<operator><argument>  |  <argument><operator>
 ```
 UpdateOperators: `"++" | "--"`
 
@@ -311,6 +381,10 @@ UpdateOperators: `"++" | "--"`
 }
 ```
 LogicalOperator: `"||" | "&&"`
+```
+Syntax:
+(<left> <operator> <right>)
+```
 
 
 ### A conditional expression, i.e., a ternary ?/: expression.
@@ -321,6 +395,10 @@ LogicalOperator: `"||" | "&&"`
     alternate: Expression;
     consequent: Expression;
 }
+```
+```
+Syntax:
+(<test>) ?  <consequent> : <alternate>
 ```
 
 ### A new expression.
@@ -334,11 +412,15 @@ LogicalOperator: `"||" | "&&"`
 
 ### A function or method call expression.
 ```
-interface CallExpression <: Expression {
+{
     type: "CallExpression";
     callee: Expression;
     arguments: [ Expression | null ];
 }
+```
+```
+Syntax:
+<callee>(<arguments>)
 ```
 
 ### A member expression.
@@ -390,6 +472,14 @@ A literal property in an object pattern can have either a string or number as it
     consequent: [ Statement ];
 }
 ```
+```
+Syntax:
+case <test>:
+    <consequent>
+    <type BreakStmt/ReturnStmt optional>
+default:  
+    <consequent>
+```
 
 # Miscellaneous
 
@@ -411,7 +501,7 @@ A literal property in an object pattern can have either a string or number as it
 
 ### An object property initializer.
 ```
-interface Property < Node {
+{
     type: "Property";
     key: Literal | Identifier;
     value: Expression;
