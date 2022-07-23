@@ -1050,4 +1050,37 @@ Going to build an algorithm that will indent and tab the now string typed ast wh
 ### 847pm - Bug 2 squashed. 
 The single line comment ignorer was malfunctioning since I had my scanner push "<newline>" lexemes instead of "\n" lexemes which the ignorer was looking for to stop looping
 
+### 217pm 7/23/2022 Number literal lego brick
 
+Discovery
+
+```
+var drax = -9.0e0
+
+-|+ 9.0
+
+//VariableDeclarator node
+init: {
+    type: "UnaryExpression",
+    operator: "-" | "+",
+    argument: {
+        type: "Literal",
+        value: 90,    //method to calculate input accurately
+        raw: "9.0e1" //from input
+      }
+}
+
+```
+
+Decimal points and scientific notation are accepted as number literals. As for positive and negative sign exponents:
+
+```
+var drax = 9e +|- 2
+
+//VariableDeclarator node
+"init": {
+        "type": "Literal",
+        "value": 9800,
+        "raw": "9.8e+3"
+}
+```
