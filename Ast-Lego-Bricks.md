@@ -18,6 +18,7 @@ A function declaration or expression.
 
 ```
 {
+    type: "FunctionDeclaration" | "FunctionExpression"
     id: Identifier | null;
     params: [ Pattern ];
     defaults: [ Expression ];
@@ -499,7 +500,7 @@ default:
 }
 ```
 
-### An object property initializer.
+### An object property initializer. kind is init.
 ```
 {
     type: "Property";
@@ -508,4 +509,9 @@ default:
     kind: "init" | "get" | "set";
 }
 ```
-
+```
+Syntax:
+var obj2 = {
+    <key>:<value>
+}
+```
