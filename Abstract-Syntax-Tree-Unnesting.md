@@ -131,3 +131,6 @@ console.log(`End: ${nicetree}`)
 Unintentionally caused the for loop to go infinite. The array tree that I'm using to add new elements in the middle of existing elements is also being used as an iterator. Not great.
 
 Possible solution: Make this for loop a while loop.
+
+### 426pm Visualize this algorithm again. 
+![20220724_164544](https://user-images.githubusercontent.com/107377652/180665333-79a67df4-7897-40d7-a53a-8766d5c14fff.jpg)
