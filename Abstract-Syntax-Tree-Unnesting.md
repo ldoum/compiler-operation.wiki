@@ -75,6 +75,8 @@ console.log(shuffled)
 ### 223pm Algorithm visualization
 ![20220724_142001](https://user-images.githubusercontent.com/107377652/180660773-0127a253-330a-4b74-8d63-74e69dd120b7.jpg)
 
+Essentially this: `{\n\t"t":"u",\n\t"b":[\n\t\t{\n\t\t\t"e":"f"\n\t\t},\n\t\t{\n\t\t\t"g":"h"\n\t\t}\n\t]\n}`
+
 *This is a string problem*
 
 [*Define Alg rules here*](https://users.cs.duke.edu/~reif/courses/alglectures/skiena.lectures/lecture6.2.pdf)\
