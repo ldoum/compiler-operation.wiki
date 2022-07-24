@@ -1,6 +1,6 @@
-## Tokenizer Op
+## Tokenizer Op begin
 
-### 159am 
+### 6/27 159am 
 
 Rewriting the tokenizer syntax from python to javascript. 
 
