@@ -28,11 +28,12 @@ indenter alg solution here
 Stack overflow
 var arr = ["Jani","Hege","Stale","Kai Jim","Borge"];
 
+console.log(arr); // Jani, Hege, Stale, Kai Jim, Borge
 
-console.log(arr); // Jani,Hege,Stale,Kai Jim,Borge
-//
+//the rest of the elements will move to the right to make room for the new element at this index
 arr.splice(2, 0, "Lene");
-console.log(arr); // Jani,Hege,Lene,Stale,Kai Jim,Borge
+console.log(arr); // Jani, Hege, Lene, Stale, Kai Jim, Borge
+
 ```
 // split every letter in string into an item in our array
 let newArray = string.split('');
