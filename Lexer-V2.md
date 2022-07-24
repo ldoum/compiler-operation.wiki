@@ -561,16 +561,16 @@ The files are not in the right filepath. Also, the blob is too big.
 ### 1047pm
 
 ```
-			case "//":
-			case "<start multi line comment symbol>":
-			case "<end multi line comment symbol>":	 //Is causing to tokenizer to not execute entirely.
-				while(!wordup.match(/^(\n|\*\/)$/)){
-					wordup = divvy[++index]
-					if (index + 1 == divvy.length) {
-						break;
-					}
+	case "//":
+	case "<start multi line comment symbol>":
+	case "<end multi line comment symbol>":	 //Is causing to tokenizer to not execute entirely.
+		while(!wordup.match(/^(\n|\*\/)$/)){
+			wordup = divvy[++index]
+				if (index + 1 == divvy.length) {
+					break;
 				}
-				divvy[--index] //that line may be unnecessary. Make this block skip the closing multiline comment symbol
+			}
+		        divvy[--index] //that line may be unnecessary. Make this block skip the closing multiline comment symbol
 				break;
 ```
 Actually, leave the "<end multi line comment symbol>" case alone.  It'll keep the default case from firing.
@@ -584,3 +584,10 @@ The prefix decrementer was actually causing the problem of the lexer not tokeniz
 
 ### 1120pm
 Hopefully this is the last time I'm documenting this. The Lexer V2 is now fully operational. Absolutely operational. 100% fully operational.
+
+### 916pm 7/23/2022
+Having the lexer v2 make digit tokens that carry decimal and scientific notation values. I'm essentially giving the v2 that same functionality as the v1.
+
+### 1014pm 
+Combined the regexs from the v1 digit handler conditional chain to this regex string: `^(\d+|\d+\.\d*|\d*\.[0-9]*[Ee]([-+]\d{1,2}|\d{1,2}))$`
+
