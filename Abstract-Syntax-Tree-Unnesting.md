@@ -73,6 +73,7 @@ console.log(shuffled)
 ```
 
 ### 223pm Algorithm visualization
+ `{"t":"u","b":[{"e":"f"},{"g":"h"}]}` is the test ast\
 ![20220724_142001](https://user-images.githubusercontent.com/107377652/180660773-0127a253-330a-4b74-8d63-74e69dd120b7.jpg)
 
 Essentially this: `{\n\t"t":"u",\n\t"b":[\n\t\t{\n\t\t\t"e":"f"\n\t\t},\n\t\t{\n\t\t\t"g":"h"\n\t\t}\n\t]\n}`
