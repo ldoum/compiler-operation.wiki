@@ -84,20 +84,19 @@ Adding the comment handler inside operator handler
             operator_bits = /[-&|!+*\/=<>%:.]/;
 
             while (el.match(operator_bits)) {
-				op += el;
-				// single comment handler
-				if (op == '//') {
-					//
-					while (!op.search(/\n/)) {
-						el = expression[++where];
-					}
-				}
+		op += el;
+		// single comment handler
+		if (op == '//') {
+		    while (!op.search(/\n/)) {
+			el = expression[++where];
+		    }
+		}
 
-				if (where == expression.length - 1) {
-					break;
-				}
-				el = expression[++where];
-			}
+		if (where == expression.length - 1) {
+			break;
+		}
+		el = expression[++where];
+	}
 
 ```
 
@@ -127,20 +126,16 @@ The operator handler is now a symbol handler.
 ### 643pm
 ```
 
-      for (let index = 0; index < operation.length; index++) {
-				if (op == operation[index]) {
-					tokens.push({
-						type: 'operator',
-						value: op
-					});
-					//break;
-				}
-
-				//rip this out
-				if (index + 1 == operation.length && op != operation[index]) {
-					console.log(`This op ${op} is unknown`);
-				}
-			}
+        for (let index = 0; index < operation.length; index++) {
+		if (op == operation[index]) {
+			tokens.push({ type: 'operator', value: op });
+			//break;
+		}
+                //rip this out
+		if (index + 1 == operation.length && op != operation[index]) {
+			console.log(`This op ${op} is unknown`);
+		}
+        }
 
 ```
 
@@ -170,13 +165,13 @@ Digit handler
         //if next element after a digit is a dot and the element after that is a digit
         if(el.match(/[.]/) && expression[where+1].match(digits)){
           //add the dot to the variable
-					number += el;
+	  number += el;
           //then move to the next element if we haven't reached the end of the string yet 
           if (where < expression.length - 1) {
-						el = expression[++where];
-					}
+		el = expression[++where];
+		}
 
-				}
+	}
 
 ```
  ### 11 minutes later
@@ -188,20 +183,20 @@ Digit handler
 
  **Got it.**
 
- Now to make a condition below the while loop to find a `.` symbol. If there is one, make a token with type double.
+Now to make a condition below the while loop to find a `.` symbol. If there is one, make a token with type double.
 
 ```
-      if(number.match(".")){
-				tokens.push({type: 'double', value: number});
-			} else {
-				tokens.push({type: 'integer', value: number});
-			}
+        if(number.match(".")){
+	     tokens.push({type: 'double', value: number});
+	} else {
+	     tokens.push({type: 'integer', value: number});
+	}
 
 ```
 
 Success!
 
-Unexpected
+Unexpected:
 
 `56.34 34`   [ { type: 'double', value: '56.34' }, { type: 'double', value: '34' } ]
 
@@ -215,27 +210,27 @@ Tweaked the string token generator.
 
 ```
       case `"`:
-				// Keep a `value` variable for building up our string token.
-				stringValue is initially an empty string
+          // Keep a `value` variable for building up our string token.
+	  stringValue is initially an empty string
 
-				go to the next element to skip the opening double quote
+	  go to the next element to skip the opening double quote
 
-				while element is not a double quote:
-					add each element to stringValue
+	  while element is not a double quote:
+		add each element to stringValue
 
-					if you reach the end of the string:
-						break out of the while loop
+		if you reach the end of the string:
+		    break out of the while loop
 					
-					go to the next element
+		go to the next element
 
-					if(el.match(/[']/)){
-						add that apostrophe to the stringValue
-						if you haven't reached the end of the string yet:
-							go to the next element
+		if(el.match(/[']/)){
+			add that apostrophe to the stringValue
+			if you haven't reached the end of the string yet:
+				go to the next element
 							
-				go to the next element to skip the closing double quote
+			go to the next element to skip the closing double quote
 
-				push the string token carrying the double quote stringValue
+		push the string token carrying the double quote stringValue
         break out of the statement
 
 
@@ -258,10 +253,10 @@ let stringValue = "";
 
 ```
 String token handler:
-        //cut this out b/c the lexer FSM is a for loop. After the statements are done, loop automatically updates counter.
+//cut this out b/c the lexer FSM is a for loop. After the statements are done, loop automatically updates counter.
         go to the next element to skip the closing double quote
 
-				push the string token carrying the double quote stringValue
+	push the string token carrying the double quote stringValue
         break out of the statement
 
 ```
@@ -278,14 +273,14 @@ var input = `"i"3`;
 Found a way to put a stop point for the `//` symbol sequence.
 ```
         // single comment handler
-				if (op == '//') {
-					while (identifier != 'newline') {
-						if (where == expression.length - 1) {
-							break;
-						}
-						el = expression[++where];
-					}
-				}
+	if (op == '//') {
+		while (identifier != 'newline') {
+			if (where == expression.length - 1) {
+				break;
+			}
+			el = expression[++where];
+		}
+	}
 ```
 
 ### 4 minutes later
@@ -294,13 +289,13 @@ It works! I expected an identifier token of value 'newline' to be made.
 Actually not. Let me change this:
 ```    
         if (op == '//') {
-					while (op != '//') {
-						if (where == expression.length - 1) {
-							break;
-						}
-						el = expression[++where];
-					}
-				}
+		while (op != '//') {
+			if (where == expression.length - 1) {
+				break;
+			}
+			el = expression[++where];
+		}
+	}
 
 ```
 
@@ -311,23 +306,22 @@ Found a workaround.
 
 ```
         // single comment handler
-				if (op == '//') {
-					
-					while (true) {
-            //if entire string is read, stop the inner while loop.
-						if (where == expression.length - 1) {
-							break;
-						}
-            //otherwise, keep skipping
-						el = expression[++where];
-            //until you reach an index this `~` character is assigned to.
-						if(el.match(/[~]/)){
-              //then stop this loop
-							break;
-						}
-					}
+	if (op == '//') {				
+	    while (true) {
+                //if entire string is read, stop the inner while loop.
+		if (where == expression.length - 1) {
+			break;
+		}
+                //otherwise, keep skipping
+		el = expression[++where];
+                //until you reach an index this `~` character is assigned to.
+		if(el.match(/[~]/)){
+                //then stop this loop
+			break;
+		}
+	    }
 
-				}
+	}
 ```
 
 ### 1035am
@@ -335,19 +329,19 @@ Have the id handler generate boolean type tokens with values true/false
 Inside while loop of id handler:
 ```
       while (el.match(identifier_chars)) {
-				identifier += el;
-				if (where == expr.length - 1) {
-					break;
-				}
-				el = expr[++where];
+          identifier += el;
+	  if (where == expr.length - 1) {
+		break;
+	  }
+	  el = expr[++where];
 
-        //Add this block
-        if (identifier.match(/true|false/)) {
-          var binary = identifier
-					tokens.push({ type: 'boolean', value: binary });
-				}
+         //Add this block
+         if (identifier.match(/true|false/)) {
+            var binary = identifier
+		tokens.push({ type: 'boolean', value: binary });
+		}
 	
-			}
+      }
 
 ```
 
@@ -361,23 +355,20 @@ Result:
 Surgery:
 ```
       for (let iter = 0; iter < reserved.length; iter++) {
-				if (identifier == reserved[iter]) {
-					tokens.push({
-						type: 'reserved_keyword',
-						value: identifier
-					});
-					break;
-				}
+		if (identifier == reserved[iter]) {
+			tokens.push({
+				type: 'reserved_keyword',
+				value: identifier
+			});
+			break;
+		}
 
-				//cut this if condition out.
-				if (iter + 1 == reserved.length && identifier != reserved[iter]) {
-          //move this generator to the bottom of the while loop
-					tokens.push({
-						type: 'identifier',
-						value: identifier
-					});
-				}
-			}
+		//cut this if condition out.
+		if (iter + 1 == reserved.length && identifier != reserved[iter]) {
+                    //move this generator to the bottom of the while loop
+		    tokens.push({ type: 'identifier', value: identifier });
+		}
+	}
 
 ```
 
@@ -400,11 +391,10 @@ will be generated (b/c I didn't put the regular id token in the else statement)
 ```
       //out of while loop. Works!
       if (identifier.match(/true|false/)) {
-				tokens.push({ type: 'boolean', value: identifier });
-				
-			} else {
-				tokens.push({ type: 'identifier', value: identifier});
-			}
+	    tokens.push({ type: 'boolean', value: identifier });			
+      } else {
+	   tokens.push({ type: 'identifier', value: identifier});
+      }
 ```
 
 ### 1106am
@@ -441,13 +431,13 @@ B/c
 ```
 
       while (el.match(identifier_chars)) {
-				identifier += el;
-				if (where == expr.length - 1) {
-					break;
-				}
-        //Focus on this line here:
-				el = expr[++where];
-			}
+	 identifier += el;
+	 if (where == expr.length - 1) {
+		break;
+	 }
+         //Focus on this line here:
+	 el = expr[++where];
+       }
 ```
 
 this while loop moves on to the next element that isn't a letter or underscore if the whole string isn't read yet. In this case, a whitespace. 
@@ -467,17 +457,18 @@ replace all `str.match(regex)` with `regex.test(str)`
 ### 335pm
 ```
       while (true) {
-				identifier += el;
-				if (where == expr.length - 1) {
-					break;
-				}
-				//added this line. if whitespace is found, break this loop. The outermost for loop [scanner] will move to the next character.
-				if (/\s/.test(expr[where + 1])){
-					break;
-				}
-        //while loop is broken. this line doesn't execute.
-				el = expr[++where];
-			}
+	  identifier += el;
+	  if (where == expr.length - 1) {
+		break;
+	  }
+	  //added this line. if whitespace is found, break this loop. 
+          //The outermost for loop [scanner] will move to the next character.
+	  if (/\s/.test(expr[where + 1])){
+		break;
+	  }
+          //while loop is broken. this line doesn't execute.
+	  el = expr[++where];
+     }
 
 ```
 
@@ -485,19 +476,19 @@ replace all `str.match(regex)` with `regex.test(str)`
 Minor tweak 
 
 ```
-      while (true) {
-				identifier += el;
+     while (true) {
+	identifier += el;
 
-				if (where == expr.length - 1) {
-					break;
-				}
+	if (where == expr.length - 1) {
+		break;
+	}
         //if whitespace or character that isn't a letter or underscore is found in the next index, then break
-				if (/\s[^A-Za-z_]/.test(expr[where + 1])){
-					break;
-				}
+	if (/\s[^A-Za-z_]/.test(expr[where + 1])){
+		break;
+	}
 
-				el = expr[++where];
-			}
+	el = expr[++where];
+     }
 ```
 
 Forgot a `|` between \s and [^A-Za-z_] 
@@ -522,23 +513,21 @@ Maybe replacing the while loop conditions to true was a bad idea.
 
 ```
         // this line might be giving me problems
-				if (expr[where + 1].match(/\s|[^A-Za-z_]/)) {
-					break;
-				}
+	if (expr[where + 1].match(/\s|[^A-Za-z_]/)) {
+		break;
+	}
 ```
 
 ### 506pm
 ```
-
-
-      if (number.match(/[\.]{1}/)) {
-				tokens.push({ type: 'double', value: number });
+        if (number.match(/[\.]{1}/)) {
+		tokens.push({ type: 'double', value: number });
         //this regex in the condition is flawed. use /[0-9]/ instead
-			} else if (number.match(/^[0-9]$/)) {
-				tokens.push({ type: 'integer', value: number });
-			} else {
-				console.log(`Invalid digit sequence: ${number}`);
-			}
+	} else if (number.match(/^[0-9]$/)) {
+		tokens.push({ type: 'integer', value: number });
+	} else {
+		console.log(`Invalid digit sequence: ${number}`);
+	}
 
 ```
 
@@ -548,9 +537,9 @@ Keep the while loops true.
 
 ```
         // this line is fine.
-				if (expr[where + 1].match(/\s|[^A-Za-z_]/)) {
-					break;
-				}
+	if (expr[where + 1].match(/\s|[^A-Za-z_]/)) {
+		break;
+	}
 ```
 
 ### 516pm
@@ -563,6 +552,7 @@ The id handler is not handling multiple characters
 I screwed up my lexer because I was not being careful enough when making new updates. I'll have to reset my work to base form and build from there.
 
 [Parse me bruh](https://tomassetti.me/guide-parsing-algorithms-terminology/#:~:text=A%20lexer%20and%20a%20parser,and%20produces%20the%20parsing%20result.)
+**RECAP**
 * The definitions used by lexers and parsers are called rules or productions. In our example a lexer rule will specify that a sequence of digits corresponds to a token of type NUM, while a parser rule will specify that a sequence of tokens of type NUM, PLUS, NUM corresponds to a sum expression.
 * There are two important parts in this definition: a grammar describes a language, but this description pertains only to the syntax of the language and not the semantics. That is to say, it defines its structure, but not its meaning.
 * Given that lexers are almost exclusively used in conjunction with parsers, the dividing line between the two can be blurred at times. 
