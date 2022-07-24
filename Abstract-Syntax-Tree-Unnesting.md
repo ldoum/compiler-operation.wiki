@@ -87,3 +87,45 @@ In case you don't know what an algorithm is, [click here.](https://www.programiz
     * Subtract 1 `\t` when `}` or `]` is found
     * Hold all `\t` s when `,` is found
 * Skip through all other characters
+
+### 352pm Algorithm built. But broken
+```
+//ALGORITHM START
+let astmover = boriates
+console.log(`Start: ${astmover}`)
+
+//be careful
+let tree = astmover.split('')
+
+var tabs = ''
+for (let cdot = 0; cdot < tree.length; cdot++) {
+	let plant = tree[cdot];
+	console.log('B99')
+	switch (plant) {
+		case "{":
+		case "[":
+			tabs += '\t'
+			tree.splice(tree.indexOf(plant) + 1 ,0,`\n${tabs}`)
+			break;
+		case "}":
+		case "]":
+			tabs -= '\t'
+			tree.splice(tree.indexOf(plant) ,0,`\n${tabs}`)
+			break;
+		case ",":
+			tree.splice(tree.indexOf(plant) + 1 ,0,`\n${tabs}`)
+			break;
+		/*default:
+			plant = tree[++cdot]*/
+	
+	}
+}
+
+const nicetree = tree.join("")
+
+console.log(`End: ${nicetree}`)
+//ALGORITHM END
+
+```
+### 354pm
+Unintentionally caused the for loop to go infinite. The array tree that I'm using to add new elements in the middle of existing elements is also being used as an iterator. Not great.
