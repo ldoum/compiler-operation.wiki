@@ -1084,3 +1084,6 @@ var drax = 9e +|- 2
         "raw": "9.8e+3"
 }
 ```
+
+### 916pm
+Having the lexer v2 make digit tokens that carry decimal and scientific notation values. I'm essentially giving the v2 that same functionality as the v1.
