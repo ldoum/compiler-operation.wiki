@@ -138,3 +138,13 @@ Possible solution: Make this for loop a while loop.
 ![20220724_164544](https://user-images.githubusercontent.com/107377652/180665333-79a67df4-7897-40d7-a53a-8766d5c14fff.jpg)
 
 **Instructions:**
+1. Add `\n\t` at index 0 *plus 1*
+2. Add `\n\t` at index 8 *plus 1*
+3. Add `\n\t\t` at index 13 *plus 1*
+4. Add `\n\t\t\t` at index 14 *plus 1*
+5. Add `\n\t\t` at index 22
+6. Add `\n\t\t` at index 23 *plus 1*
+7. Add `\n\t\t\t` at index 24 *plus 1*
+8. Add `\n\t\t` at index 32
+9. Add `\n\t` at index 33
+10. Add `\n` at index 34
