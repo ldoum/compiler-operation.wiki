@@ -621,3 +621,36 @@ Updated the regexp to this:
 * 7.e+3 -  Yes
 **Invalid test. Should reject this:**
 * .E1 -  No. It's all good
+
+### 1211am 7/24
+In: 123.e56
+`[{"type":"number","value":"123."},{"type":"identifier","value":"e"},{"type":"number","value":"56"}]`
+
+The algorithm is too impressive. It split the supposed number literal into 3 tokens. I need to fix the if statement inside the digit handler while loop.
+
+```
+} else if (char.match(NUMBER_STEW)) {
+	while (char.match(NUMBER_STEW)) {
+		if (index + 1 == everything.length) {
+			break;
+		}
+
+		lexeme += char;
+		char = everything[++index];
+
+		//fix this block.
+		if (char.match(/[-+\.Ee]/)) {
+			lexeme += char;
+			char = everything[++index];
+		}
+			
+	}
+
+	divvy.push(lexeme);
+	char = everything[--index];
+}
+```
+
+### 1244am
+Make that block into a while loop. What happens?
+The problem is solved! `[{"type":"number","value":"123.e56"}]`
