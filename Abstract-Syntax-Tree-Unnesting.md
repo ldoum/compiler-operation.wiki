@@ -78,3 +78,11 @@ console.log(shuffled)
 
 [*Define Alg rules here*](https://users.cs.duke.edu/~reif/courses/alglectures/skiena.lectures/lecture6.2.pdf)\
 In case you don't know what an algorithm is, [click here.](https://www.programiz.com/dsa/algorithm)
+
+### 255pm Rules Defined.
+* `\n` is constant. always present for every shift. use `\n` when either `{` , `[` , `}` , `]` or `,` are found
+* `\t` is not constant
+    * Add 1 `\t` when `{` or `[` is found
+    * Subtract 1 `\t` when `}` or `]` is found
+    * Hold all `\t` s when `,` is found
+* Skip through all other characters
