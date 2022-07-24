@@ -20,3 +20,56 @@ Better readability:
 ```
 About 5 hours ago, I found a solution to the terminal not displaying objects / arrays inside objects / arrays. But the string tree is unreadable since everything is on 1 line. I'll need to write an algorithm to un-flatten the ast to make it more readable. 
 
+### 117am 7/24/2022 Sunday 
+
+indenter alg solution here
+
+```
+Stack overflow
+var arr = ["Jani","Hege","Stale","Kai Jim","Borge"];
+
+
+console.log(arr); // Jani,Hege,Stale,Kai Jim,Borge
+//
+arr.splice(2, 0, "Lene");
+console.log(arr); // Jani,Hege,Lene,Stale,Kai Jim,Borge
+```
+// split every letter in string into an item in our array
+let newArray = string.split('');
+
+### 6ish am 
+Designing algorithm.
+
+### 123pm
+This needs more work.
+```
+let arranger = boriates.split('')
+
+console.log(arranger.length) //28  0..27
+
+
+arranger.splice(arranger.indexOf("{") + 1, 0,"\t")
+arranger.splice(arranger.indexOf("{") + 1 ,0,"\n") // { indent
+
+
+arranger.splice(arranger.indexOf(",") + 1, 0,"\t")
+arranger.splice(arranger.indexOf(",") + 1, 0,"\n") // , newline
+
+
+arranger.splice(arranger.indexOf("[") + 1, 0,"\t")
+arranger.splice(arranger.indexOf("[") + 1, 0,"\n") // [ indent
+
+
+arranger.splice( arranger.indexOf("]") ,0,"\n") // ] newline
+arranger.splice( arranger.indexOf("]") ,0,"\t")  //] indent
+
+
+arranger.splice( arranger.indexOf("}") ,0,"\n") // } newline
+
+var shuffled = arranger.join("")
+console.log(shuffled)
+
+```
+
+### 223pm Algorithm visualization
+![20220724_142001](https://user-images.githubusercontent.com/107377652/180660773-0127a253-330a-4b74-8d63-74e69dd120b7.jpg)
