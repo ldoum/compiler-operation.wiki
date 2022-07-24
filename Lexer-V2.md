@@ -589,5 +589,35 @@ Hopefully this is the last time I'm documenting this. The Lexer V2 is now fully 
 Having the lexer v2 make digit tokens that carry decimal and scientific notation values. I'm essentially giving the v2 that same functionality as the v1.
 
 ### 1014pm 
-Combined the regexs from the v1 digit handler conditional chain to this regex string: `^(\d+|\d+\.\d*|\d*\.[0-9]*[Ee]([-+]\d{1,2}|\d{1,2}))$`
+This regex string
+`^(\d+|\d+\.\d*|\d*\.\d*[Ee]([-+]\d{1,2}|\d{1,2}))$`\
+**Can the regexp handle:**
+* 12   -   Yes
+* 12.4  -  Yes
+* .76  -   No. Needs to be a digit before decimal point
+* 0.8  -   Yes
+* 3e4  -   No. A decimal point must be there 
+* 5E+2 -   No. A decimal point must still be there 
+* 4e-1  -  No. The decimal point must absolutely be there 
+* .7e-5 -  Yes
+* 7.e+3 -  Yes
+**Invalid test. Should reject this:**
+* .E1   -  Yes. That's not allowed
 
+
+
+### 1118pm
+Updated the regexp to this: 
+`^(\d+|(\d+\.\d*|\d*\.\d+)|(\d+|\d+\.\d*|\d*\.\d+)[Ee]([-+]\d{1,2}|\d{1,2}))$`\
+**Can the regexp handle:**
+* 12   -   Yes
+* 12.4  -  Yes
+* .76  -   Yes
+* 0.8  -   Yes
+* 3e4   -  Yes
+* 5E+2  -  Yes
+* 4e-1  -  Yes
+* .7e-5 -  Yes
+* 7.e+3 -  Yes
+**Invalid test. Should reject this:**
+* .E1 -  No. It's all good
