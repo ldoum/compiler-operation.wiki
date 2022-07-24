@@ -77,3 +77,4 @@ console.log(shuffled)
 *This is a string problem*
 
 [*Define Alg rules here*](https://users.cs.duke.edu/~reif/courses/alglectures/skiena.lectures/lecture6.2.pdf)
+In case you don't know what an algorithm is, [click here.](https://users.cs.duke.edu/~reif/courses/alglectures/skiena.lectures/lecture6.2.pdf)
