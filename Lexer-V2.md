@@ -654,3 +654,6 @@ The algorithm is too impressive. It split the supposed number literal into 3 tok
 ### 1244am
 Make that block into a while loop. What happens?
 The problem is solved! `[{"type":"number","value":"123.e56"}]`
+
+### 306pm 7/25 Monday
+Planning to merge the compiler-mod branch holding lexer v2 file with save-point branch. I want the lexer v2 file to be plugged in to the JSON formatter file.
