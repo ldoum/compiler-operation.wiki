@@ -200,3 +200,7 @@ for (let cdot = 0; cdot < boriates.length; cdot++) {
 const nicetree = template.join("")
 
 ```
+### 120am 7/25/2022 Monday
+
+The generated ast for the lexer results can now be readable.
+
