@@ -660,3 +660,39 @@ Planning to merge the compiler-mod branch holding lexer v2 file with save-point 
 
 ### 536pm
 Modularized the scanner and evaluator and plugged them in to base.js. The main file will take in the txt input and output tokens for now using the V2. Will update momentarily.
+
+### 636pm
+The formatter algorithm should just be used for the ast. The algorithm indented the rest of the results when it saw the punctuator value of `{` .
+
+```
+[        
+        //normal
+        {
+		"type":"punctuator",
+		"value":")"
+	},
+        //not normal
+	{
+		"type":"punctuator",
+		"value":"{
+			"
+		},
+		{
+			"type":"identifier",
+			"value":"total"
+		},
+		{
+			"type":"operator",
+			"value":"+="
+		},
+		{
+			"type":"identifier",
+			"value":"number"
+		},
+		{
+			"type":"punctuator",
+			"value":"
+		}"
+	}
+]
+```
