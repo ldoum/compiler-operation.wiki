@@ -149,3 +149,7 @@ Possible solution: Make this for loop a while loop.
 8. Add `\n\t\t` at index 32
 9. Add `\n\t` at index 33
 10. Add `\n` at index 34
+
+### 1125pm
+New solution:\
+Have the for loop iterate through stringified ast, while pushing everything *including newlines and horizontal tabs* into another array
