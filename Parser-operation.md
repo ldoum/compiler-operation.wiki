@@ -1095,12 +1095,3 @@ while (token.value != ')') {
 	token = tokens[current];  
 }
 ```
-Also:
-```
-//this function can be implemented another way. Its easier for me.
-let token
-Walk()
-    while (token.value != ')') {
-	node.params.push(walk());  	 
-    }
-```
