@@ -702,3 +702,6 @@ Or I can just write another algorithm for the lexer's arrays. The formatter algo
 
 ### 1043pm
 Deleted wordplay.txt. All I need to see is the array of tokens. I'm not going to make the formatter algorithm for the lexer. Too much of a hassle for me. 
+
+### 1am 7/26/2022 Done for now
+The V2 is modular and ready to go!
