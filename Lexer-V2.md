@@ -699,3 +699,6 @@ The formatter algorithm should just be used for the ast. The algorithm indented 
 
 ### 927pm
 Or I can just write another algorithm for the lexer's arrays. The formatter algorithm was meant for the parser, not the lexer.
+
+### 1043pm
+Deleted wordplay.txt. All I need to see is the array of tokens. I'm not going to make the formatter algorithm for the lexer. Too much of a hassle for me. 
