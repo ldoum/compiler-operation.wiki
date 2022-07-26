@@ -1085,4 +1085,22 @@ var drax = 9e +|- 2
 }
 ```
 
+### 746pm 7/26 Monday
+I didn't understand this block of the walk function. After breaking it down, I do now. The function of this loop was already obvious. 
 
+```
+while (token.value != ')') {
+	node.params.push(walk());  //call this function again. Each node will be collected here one at a time.
+        //since current is already updated by 1 when generating other nodes, this line will get the current token, which will be tested by the loop's condition.
+	token = tokens[current];  
+}
+```
+Also:
+```
+//this function can be implemented another way. Its easier for me.
+let token
+Walk()
+    while (token.value != ')') {
+	node.params.push(walk());  	 
+    }
+```
