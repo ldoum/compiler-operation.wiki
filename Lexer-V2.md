@@ -696,3 +696,6 @@ The formatter algorithm should just be used for the ast. The algorithm indented 
 	}
 ]
 ```
+
+### 927pm
+Or I can just write another algorithm for the lexer's arrays. The formatter algorithm was meant for the parser, not the lexer.
