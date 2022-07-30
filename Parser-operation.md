@@ -1095,3 +1095,8 @@ while (token.value != ')') {
 	token = tokens[current];  
 }
 ```
+### 1126pm 7/29/22
+Pemdas algorithm. Thought it would help
+![20220729_232604](https://user-images.githubusercontent.com/107377652/181870833-5a11c8a5-3cbd-4226-a085-00bb3e2bf8c4.jpg)
+
+
