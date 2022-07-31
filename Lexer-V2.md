@@ -716,8 +716,8 @@ That loop was meant for the lexer to accommodate for decimal numbers and scienti
 
 Plan: make the lexer more precise. No need for the lexer 2 to rely on whitespace as main separators
 
-`-3-5`.  Split to `-` `3` `-` `5`
-`-3+5`.  Split to `-` `3` `+` `5`
-`-3++5`.  Split to `-` `3` `++` `5`
-`3+++5`. Don't throw invalid error. Instead, Split them to `3`  `++`  `+`  `5`
+`-3-5`.  Split to `-` `3` `-` `5`\
+`-3+5`.  Split to `-` `3` `+` `5`\
+`-3++5`.  Split to `-` `3` `++` `5`\
+`3+++5`. Don't throw invalid error. Instead, Split them to `3`  `++`  `+`  `5`\
 
