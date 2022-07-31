@@ -720,4 +720,6 @@ Plan: make the lexer more precise. No need for the lexer 2 to rely on whitespace
 `-3+5`.  Split to `-` `3` `+` `5`\
 `-3++5`.  Split to `-` `3` `++` `5`\
 `3+++5`. Don't throw invalid error. Instead, Split them to `3`  `++`  `+`  `5`\
+`3.0`   Stays `3.0`\
+`4..0`  Split to `4` `.` `.` `0`
 
