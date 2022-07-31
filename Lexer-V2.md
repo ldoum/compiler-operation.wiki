@@ -705,3 +705,19 @@ Deleted wordplay.txt. All I need to see is the array of tokens. I'm not going to
 
 ### 1am 7/26/2022 Done for now
 The V2 is modular and ready to go!
+
+### 449pm 7/30/22 Saturday
+
+The lexer 2 is not handling inputs like
+5+10*3 well now. Because for the number handler, I added a while loop inside the while loop. The inner loop collects anything else within the digits: -, +, . , E, e.
+That loop was meant for the lexer to accommodate for decimal numbers and scientific notation numbers.
+
+5+10 triggers an invalid digit lexeme error
+
+Plan: make the lexer more precise. No need for the lexer 2 to rely on whitespace as main separators
+
+`-3-5`.  Split to `-` `3` `-` `5`
+`-3+5`.  Split to `-` `3` `+` `5`
+`-3++5`.  Split to `-` `3` `++` `5`
+`3+++5`. Don't throw invalid error. Instead, Split them to `3`  `++`  `+`  `5`
+
